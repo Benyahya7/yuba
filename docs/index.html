@@ -171,6 +171,9 @@ h1 .hl{color:var(--gold-ink)}
    the right edge and clips the text. */
 .hero-grid>*,.gate>*,.cards>*,.pipe>*{min-width:0}
 .console,.codeblock{min-width:0;max-width:100%}
+.hero-video{position:relative;z-index:1;margin-top:64px;min-width:0}
+.hero-video .sec-tag{margin-bottom:12px}
+.hero-video-h{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
 .videowrap{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--bg-2);box-shadow:0 32px 64px -24px rgba(0,0,0,.65);min-width:0;max-width:100%}
 .videowrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 html{overflow-x:clip}
@@ -446,20 +449,14 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
       </div>
     </div>
   </div>
-</div>
-
-<!-- ============ PROMO VIDEO ============ -->
-<section id="watch" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="sec-tag" data-i18n="watch_tag">Watch</p>
-      <h2 data-i18n="watch_h">Yuba in 54 seconds</h2>
-    </div>
-    <div class="videowrap rv">
+  <div class="wrap hero-video enter" style="--d:200ms">
+    <p class="sec-tag" data-i18n="watch_tag">Watch</p>
+    <h2 class="hero-video-h" data-i18n="watch_h">Yuba in 54 seconds</h2>
+    <div class="videowrap">
       <video controls preload="metadata" playsinline poster="yuba-promo-poster.png" src="yuba-promo.mp4"></video>
     </div>
   </div>
-</section>
+</div>
 
 <!-- ============ THE GATE ============ -->
 <section id="gate">

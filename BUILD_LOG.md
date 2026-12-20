@@ -432,3 +432,86 @@ library only.
   identical — every wrapper now builds its argv as
   `resolve_tool(...) + args` instead of a hard-coded name.
 - `.gitignore`: added `tools/`.
+
+### Step 2 — Tool setup helper + web UI Tools section ✅
+- `aegis/toolsetup.py` (new): `tool_status()` reports each engine in
+  plain words (Ready / Not installed / Advanced) from
+  `tools.resolve_tool`. `pick_asset()` / `release_api_url()` /
+  `download_plan()` are pure functions (unit-tested, no network):
+  asset must start with the tool name, carry the platform token
+  (`windows_amd64` on Windows), be an archive, and never be a
+  checksum file.
+- `download_free_tools()` fetches ONLY official portable builds into
+  `tools/`: nuclei + ffuf from their official GitHub releases
+  (projectdiscovery/nuclei, ffuf/ffuf), sqlmap as the official
+  sqlmapproject/sqlmap GitHub zip (unpacked to `tools/sqlmap/`, run
+  later with the local Python). Zip extraction has a path-traversal
+  guard; this module never executes downloaded code.
+- NOT auto-installed, by design: nmap (Windows needs the official
+  installer + Npcap with admin rights — the Tools section shows the
+  official nmap.org download link instead) and nikto on Windows
+  ("advanced — needs Perl; skipped", shown honestly).
+- `aegis/webui.py`: home page gained the **Tools** section (engine
+  list with plain status words + notes, nmap note rendered as a link
+  to the official download page) and the "Get the free tools" button
+  (POST /tools/get → `handle_get_tools`). On Windows, the plain
+  "tool not installed" result line now points to the Tools section
+  on the home page.
+- Note: the download code path is built and unit-tested, but no
+  Windows binaries were downloaded onto this Linux VM — live
+  download verification happens on the user's Windows machine.
+
+### Step 3 — Windows launcher + README ✅
+- `Yuba.bat` (new, project root): double-click launcher — cd's to
+  its own folder, prefers `.venv\Scripts\python.exe` when present,
+  else `python`, runs `python -m aegis.cli serve`, pauses on exit.
+- README: title bumped to Phase 4; new "Windows quick start"
+  section (install Python with PATH ticked → download/unzip the
+  project → double-click Yuba.bat → open the page → Set up Yuba →
+  Get the free tools → start a check), with the nmap-installer and
+  nikto/Perl exceptions stated plainly; new Phase 4 status section;
+  layout table gained toolsetup.py, tools/ and Yuba.bat rows.
+
+### Step 4 — Web UI wording ✅
+- On Windows, the plain "tool not installed" result line now reads
+  "…not installed on this computer yet. You can get it free from
+  the Tools section on the home page." (verified under a simulated
+  win32 platform; the Linux wording is unchanged).
+
+### Step 5 — Tests ✅ (27/27 passed, exit code 0)
+Run: `.venv/bin/python tests/run_tests.py` — all 23 previous proofs
+still pass, plus:
+- (u) platform resolution: win32 candidates use `.exe` names with
+  the project `tools/` folder first (also under a monkeypatched
+  `sys.platform`); Linux candidates contain no `.exe`; sqlmap keeps
+  its Python forms (`-m sqlmap`, `tools/sqlmap/sqlmap.py`) ✅
+- (v) asset selection: from a sample GitHub release payload,
+  `pick_asset` chooses `nuclei_3.3.0_windows_amd64.zip` and
+  `ffuf_2.1.0_windows_amd64.zip`, returns None when the payload has
+  no Windows build, and `download_plan` points at the official
+  projectdiscovery/nuclei release API with dest `tools/nuclei.exe` ✅
+- (w) toolsetup status honest on this VM: all five engines report
+  `not_installed` (matching real resolution — none are installed
+  here); nmap and nikto are never offered as downloads; the nmap
+  note carries the official download link; nikto reports
+  `advanced` for a simulated Windows platform ✅ (this proof caught
+  a real bug on the first run: the `perl nikto.pl` candidate
+  resolved on interpreter presence alone — fixed so interpreter +
+  script candidates require BOTH to exist)
+- (x) gate before tool lookup: with `tools.resolve_tool` rigged to
+  raise AssertionError if called, running an UNAPPROVED mission
+  still raises RunnerRefused — the refusal happens before any tool
+  lookup ✅
+
+Smoke check: the rendered home page contains the Tools section,
+the "Get the free tools" button, per-engine statuses, and the
+official nmap download link. No Windows binaries were downloaded
+onto this Linux VM (`tools/` was never created here) — the live
+download path is code-complete and unit-tested; it is verified for
+real on the user's Windows machine.
+
+## Left after Phase 4
+- Live verification on a real Windows machine: Yuba.bat launch,
+  "Get the free tools" download, first real Windows-mode scan.
+- Same older items: real Kali VM live run, LLM-backed agents,
+  live parser validation against real tool output.

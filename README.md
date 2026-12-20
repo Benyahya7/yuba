@@ -1,4 +1,4 @@
-# Yuba — AI-assisted penetration-testing platform (Phase 3)
+# Yuba — AI-assisted penetration-testing platform (Phase 4)
 
 > **Yuba** (named after Juba, king of Numidia; formerly "Aegis by
 > Benyahya"). A defensive, **authorized-testing-only** platform.
@@ -61,7 +61,10 @@ allows `web`/`vuln` does **not** unlock it. The signed scope must list
 | `aegis/runner.py` | Gated runner: refuses anything not APPROVED and in-scope |
 | `aegis/dispatcher.py` | Execution dispatch: local (gate re-checked inside) + Kali VM over SSH (gate re-checked, then ssh transport) |
 | `kali.example.json` | Template for the gitignored `kali.json` (host/user/port/key_path/known_hosts) |
-| `aegis/tools.py` | Tool wrappers: nmap, nuclei, nikto, ffuf, sqlmap (missing tools reported honestly) |
+| `aegis/tools.py` | Tool wrappers: nmap, nuclei, nikto, ffuf, sqlmap (missing tools reported honestly); cross-platform resolution — project `tools/` folder + PATH, `.exe` names on Windows |
+| `aegis/toolsetup.py` | **Tool setup** (Phase 4): per-engine status in plain words + downloads of the free portable builds (nuclei, ffuf, sqlmap) from their official sources |
+| `tools/` | Downloaded portable tool builds (gitignored) |
+| `Yuba.bat` | Windows double-click launcher for the web page |
 | `aegis/findings.py` | Normalises tool output into severity-scored findings (rules documented in-module) |
 | `aegis/agents.py` | Six suggest-only agents (rule-based, offline; no execute path) |
 | `aegis/report.py` | JSON + HTML report generation (incl. findings) |
@@ -132,6 +135,42 @@ fixture-tested (`tests/fixtures/`). The SSH transport is unit-tested via
 its pure command-builder functions — no real Kali VM exists yet, so no
 live SSH connection has been made.
 
+## Windows quick start (Phase 4 — no Linux, no Kali)
+
+Yuba runs on a normal Windows computer. The scanning tools that need
+Linux are *not* required: most engines have free Windows builds, and
+Yuba can fetch the portable ones for you.
+
+1. **Install Python** (free) from python.org — on the installer
+   screen, tick **"Add python.exe to PATH"**.
+2. **Download this project** (on GitHub: Code → Download ZIP) and
+   unzip it anywhere, e.g. your Documents folder.
+3. **Double-click `Yuba.bat`.** A small black window opens and Yuba
+   prints the page address. Leave that window open while you use
+   Yuba; close it to stop Yuba.
+4. **Open the page** it names — http://127.0.0.1:8765 — in your
+   browser. Only your computer can see it.
+5. **Click "Set up Yuba"** (first time only) — one click creates the
+   safety keys on your computer.
+6. **Click "Get the free tools"** in the Tools section — Yuba
+   downloads the free engines (known-weakness scan, hidden-page
+   search, database break-in test) from their official homes into
+   the project's `tools/` folder. Downloading never runs them.
+   - The **program scan** (nmap) is the one exception: on Windows it
+     needs its official installer (it asks for administrator
+     permission and installs the Npcap helper), so Yuba does not
+     install it for you — the Tools section links to the official
+     download page on nmap.org. Install it, and it shows as Ready.
+   - The **website check** via nikto needs Perl, which Windows does
+     not include; on Windows it is honestly marked "Advanced" and
+     skipped — the other website check (hidden-page search) still
+     runs.
+7. **Start a check** from the home page, approve it, run it — the
+   same signed-permission + approval gate as everywhere else.
+
+The Kali Linux dispatcher remains available as the pro option for
+people who already run Kali (see Phase 2 status below).
+
 ## Phase 3 status
 
 Built: the **Yuba web page** (`aegis/webui.py`, `aegis serve`) — a
@@ -151,3 +190,29 @@ Still to come:
 - Live run against a real Kali VM + live parser validation against real
   tool output there
 - LLM-backed agents behind the same suggest-only interface
+
+## Phase 4 status
+
+Built: **Windows mode** — Yuba no longer needs Linux or a Kali VM
+for normal use. Tool resolution is cross-platform
+(`aegis/tools.py`): each engine is looked up in the project `tools/`
+folder first, then the system PATH, with platform-appropriate names
+(`.exe` builds on Windows; sqlmap via the local Python; nikto via
+Perl where present). The web page gained a **Tools section**
+(`aegis/toolsetup.py`) that shows every engine as Ready / Not
+installed in plain words and offers **"Get the free tools"** — one
+click downloads the official portable builds of nuclei and ffuf
+(from their GitHub releases) and the official sqlmap zip, into
+`tools/`. nmap on Windows is *not* auto-installed (its official
+installer needs administrator rights and Npcap); the Tools section
+links to the official download page instead. nikto on Windows is
+marked "Advanced — needs Perl" and skipped. A double-click
+`Yuba.bat` launcher and the Windows quick start above complete the
+mode. The Kali dispatcher stays as the pro option, unchanged.
+
+Verified by tests on the build VM (Linux): platform candidate
+selection (including simulated-Windows `.exe` names), release-asset
+selection from sample payloads, honest status reporting, and the
+gate refusing an unapproved mission before any tool lookup. The
+live download itself is verified on the user's Windows machine —
+no Windows binaries were downloaded onto the Linux build VM.

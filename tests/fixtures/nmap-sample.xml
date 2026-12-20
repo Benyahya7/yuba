@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FIXTURE: hand-written sample in real nmap -oX format. nmap is not
+     installed on this VM, so the parser is tested against this file only. -->
+<nmaprun scanner="nmap" args="nmap -Pn -sV --top-ports 100 -oX - 127.0.0.1" start="1700000000" version="7.94">
+<host starttime="1700000000" endtime="1700000060">
+<status state="up" reason="localhost-response"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames><hostname name="localhost" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh" product="OpenSSH" version="9.2p1" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="23"><state state="open" reason="syn-ack"/><service name="telnet" product="Linux telnetd" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http" product="Apache httpd" version="2.4.49" extrainfo="(Debian)" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="443"><state state="closed" reason="reset"/><service name="https" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1700000060" summary="Nmap done"/></runstats>
+</nmaprun>

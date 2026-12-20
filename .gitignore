@@ -1,0 +1,9 @@
+keys/
+.venv/
+__pycache__/
+*.pyc
+missions/
+reports/
+audit/
+kali.json
+kali_known_hosts

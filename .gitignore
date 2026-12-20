@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 missions/
 reports/
+scopes/
 audit/
 kali.json
 kali_known_hosts

@@ -5,6 +5,7 @@ __pycache__/
 missions/
 reports/
 scopes/
+tools/
 audit/
 kali.json
 kali_known_hosts

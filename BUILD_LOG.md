@@ -515,3 +515,69 @@ real on the user's Windows machine.
   "Get the free tools" download, first real Windows-mode scan.
 - Same older items: real Kali VM live run, LLM-backed agents,
   live parser validation against real tool output.
+
+## 2026-12-19 — Phase 4 published to GitHub
+
+Pushed to https://github.com/Benyahya7/yuba (branch main) with commit
+message "Yuba — Phase 4: Windows mode", one file at a time via
+create_or_update_file: aegis/toolsetup.py (new), Yuba.bat (new),
+aegis/tools.py, aegis/webui.py, tests/run_tests.py, README.md,
+BUILD_LOG.md, .gitignore. Repo tree read back and verified: all 8
+files present; README spot-check shows the Phase 4 title and the
+"Windows quick start" section. Nothing under keys/, missions/,
+reports/, scopes/, tools/, .venv/ or kali.json was pushed.
+
+## 2026-12-19 — Phase 5: renamed to Yuba everywhere (Soufiane's order)
+
+Renamed to Yuba everywhere at Soufiane's order — the Aegis name
+belongs to the original AEGIS-X builder (@d3e4fault); removed from
+the product. His product is **Yuba**, only Yuba.
+
+### What changed
+- Python package `aegis/` → `yuba/`; every import and module
+  reference updated (`yuba.cli`, `yuba.webui`, …) across code,
+  tests, Yuba.bat, the Kali dispatcher strings, examples and docs.
+- Project folder `~/workspace/aegis-pentest/` → `~/workspace/yuba/`.
+  The `.venv` was recreated in the new location (venvs embed
+  absolute paths): `pip install -r requirements.txt`
+  (cryptography 51.0.1 + PyYAML) — verified importable.
+- The word "Aegis" scrubbed from all product-facing text: README
+  (the "formerly …" note removed entirely), web UI text, the
+  report.py and dashboard.py generated titles (generator AND the
+  test (m) assertion updated together), CLI help/prog name, code
+  comments/docstrings, temp-dir prefixes, the `/tmp/yuba-sqlmap-out`
+  path and the `yuba_kali` key name in tests/examples.
+- Historical Phase 1–4 entries above keep their original wording
+  as the work record; this entry is the rename record.
+- One outside reference to the old path remains in a proactivity
+  working file (`~/workspace/proactivity/hidden_files/…/conversation.md`)
+  — outside this project; the parent agent owns memory/notes updates.
+
+### Verification (all in the NEW location, under the `yuba` name)
+- Full test suite: **27/27 proofs passed, exit 0**
+  (`.venv/bin/python tests/run_tests.py`).
+- Import sweep: all 14 `yuba.*` modules import cleanly.
+- CLI smoke end-to-end on 127.0.0.1: keygen (existing keys reported)
+  → scope-sign → mission-create `89165d8acbdd` (PENDING_APPROVAL)
+  → mission-approve (APPROVED) → mission-run (nmap honestly
+  `tool_unavailable`) → audit-verify (chain intact, 6 entries)
+  → report (JSON + HTML written).
+- Web UI smoke over HTTP (port 8793, curl): GET / 200 → POST /new
+  303 → mission `4e7a9ded323d` "Waiting for approval" → POST
+  approve 200 → POST run 200 → "Finished" + "Ideas for what to
+  check next" + honest "could not run" line → report 200,
+  dashboard 200. Server stopped afterwards.
+- `Yuba.bat` points at the new module path
+  (`.venv\Scripts\python.exe -m yuba.cli serve` / `python -m yuba.cli serve`).
+- Final grep for "aegis" (case-insensitive) over the project tree:
+  the only hits are in this BUILD_LOG's historical Phase 1–4
+  entries and this Phase 5 note (plus runtime artefacts under the
+  gitignored missions/reports/scopes dirs, which are local run
+  records, never published).
+
+### GitHub
+- Pushed the `yuba/` package + all changed files to
+  https://github.com/Benyahya7/yuba with commit message
+  "Yuba — name cleanup: Yuba only"; old `aegis/` package files
+  deleted from the repo where the connector allows (see the
+  Phase 5 publish note appended after the push).

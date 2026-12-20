@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate proofs for Yuba (formerly Aegis by Benyahya) — Phase 1 + 2 + 3 + 4.
+"""Gate proofs for Yuba — Phase 1 + 2 + 3 + 4 + 5.
 
 Phase 1 proofs:
   (a) an UNSIGNED scope is rejected at mission creation;
@@ -69,15 +69,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from aegis import agents as agents_mod  # noqa: E402
-from aegis import findings as findings_mod  # noqa: E402
-from aegis import keys, mission as mission_mod, scope as scope_mod  # noqa: E402
-from aegis.audit import AuditLog, verify_chain  # noqa: E402
-from aegis.dispatcher import (DispatcherRefused, KaliConfig,  # noqa: E402
+from yuba import agents as agents_mod  # noqa: E402
+from yuba import findings as findings_mod  # noqa: E402
+from yuba import keys, mission as mission_mod, scope as scope_mod  # noqa: E402
+from yuba.audit import AuditLog, verify_chain  # noqa: E402
+from yuba.dispatcher import (DispatcherRefused, KaliConfig,  # noqa: E402
                               KaliDispatcher, KaliNotConfigured,
                               LocalDispatcher, build_remote_tool_command,
                               build_ssh_command)
-from aegis.runner import RunnerRefused, run_mission  # noqa: E402
+from yuba.runner import RunnerRefused, run_mission  # noqa: E402
 
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -111,7 +111,7 @@ def main() -> int:
         "stages": ["recon"],
         "expires": "2027-12-31",
     }
-    tmp = Path(tempfile.mkdtemp(prefix="aegis-tests-"))
+    tmp = Path(tempfile.mkdtemp(prefix="yuba-tests-"))
 
     # ---- (a) unsigned scope rejected -------------------------------------
     unsigned_path = tmp / "unsigned.json"
@@ -202,7 +202,7 @@ def main() -> int:
         check("(e) happy path", False, f"unexpected {type(exc).__name__}: {exc}")
 
     # Report generation smoke test.
-    from aegis import report as report_mod
+    from yuba import report as report_mod
     try:
         jp, hp = report_mod.generate_report(m_ok["mission_id"])
         data = json.loads(jp.read_text(encoding="utf-8"))
@@ -419,7 +419,7 @@ def main() -> int:
         import shlex as _shlex
         cfg = KaliConfig(
             host="kali.test", user="kali", port=2222,
-            key_path="/home/test/.ssh/aegis_kali",
+            key_path="/home/test/.ssh/yuba_kali",
             known_hosts="/home/test/proj/kali_known_hosts",
             remote_wordlist="/usr/share/wordlists/dirb/common.txt")
         remote = build_remote_tool_command("nmap", "127.0.0.1", cfg)
@@ -433,7 +433,7 @@ def main() -> int:
             and "StrictHostKeyChecking=yes" in ssh_cmd
             and "UserKnownHostsFile=/home/test/proj/kali_known_hosts" in ssh_cmd
             and ssh_cmd[ssh_cmd.index("-p") + 1] == "2222"
-            and ssh_cmd[ssh_cmd.index("-i") + 1] == "/home/test/.ssh/aegis_kali"
+            and ssh_cmd[ssh_cmd.index("-i") + 1] == "/home/test/.ssh/yuba_kali"
             and "kali@kali.test" in ssh_cmd
             and ssh_cmd[-1] == _shlex.join(expected_remote)
             # ffuf uses the Kali-host wordlist; sqlmap keeps its own argv
@@ -453,7 +453,7 @@ def main() -> int:
               f"{type(exc).__name__}: {exc}")
 
     # ---- (m) dashboard -----------------------------------------------------
-    from aegis import dashboard as dashboard_mod
+    from yuba import dashboard as dashboard_mod
     try:
         dash_path = dashboard_mod.generate_dashboard()
         dash_html = dash_path.read_text(encoding="utf-8")
@@ -462,7 +462,7 @@ def main() -> int:
             "(m) static dashboard generated from on-disk mission data",
             dash_path.exists()
             and m_ok["mission_id"] in dash_html
-            and "Aegis by Benyahya" in dash_html
+            and "Yuba by Benyahya" in dash_html
             and any(m["mission_id"] == m_ok["mission_id"]
                     and m["audit_chain_valid"] for m in dash_data["missions"]),
             f"{dash_path.name}: {len(dash_data['missions'])} missions, "
@@ -474,7 +474,7 @@ def main() -> int:
     # ==================================================================
     # Phase 3 proofs — the Yuba web page
     # ==================================================================
-    from aegis import webui
+    from yuba import webui
 
     # ---- (q) UI server serves the home page on 127.0.0.1 only ------------
     server = None
@@ -578,8 +578,8 @@ def main() -> int:
     # ==================================================================
     # Phase 4 proofs — Windows mode
     # ==================================================================
-    from aegis import tools as tools_mod
-    from aegis import toolsetup as toolsetup_mod
+    from yuba import tools as tools_mod
+    from yuba import toolsetup as toolsetup_mod
 
     # ---- (u) platform resolution picks .exe names on Windows --------------
     try:

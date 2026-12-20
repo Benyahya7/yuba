@@ -7,9 +7,10 @@
 <meta name="site-kind" content="software">
 <meta name="description" content="Yuba — an AI-assisted penetration-testing platform that cannot run without signed permission. Ed25519-signed scopes, a separate human approver, and a tamper-evident audit log. 100% local. Authorized targets only.">
 <title>Yuba — Penetration testing that cannot run without permission</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23d9a441' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='48' height='48' fill='%230a0c0e'/%3E%3Cpath d='M24 4 41 9.5V22c0 10.2-6.9 17.8-17 21.5C13.9 39.8 7 32.2 7 22V9.5Z' stroke-width='2.6'/%3E%3Cpath d='M24 14v18M24 20l-6.5-5M24 20l6.5-5M24 32l-6 4.5M24 32l6 4.5' stroke-width='2.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0c0e;
@@ -58,12 +59,12 @@ header{
 .mark{
   width:32px;height:32px;flex:0 0 32px;border:1px solid var(--gold);
   border-radius:8px;display:grid;place-items:center;
-  font-family:var(--mono);font-weight:700;font-size:17px;color:var(--gold);
   background:rgba(217,164,65,.07);
 }
+.mark svg{width:21px;height:21px;display:block}
 .brand b{font-size:17px;letter-spacing:.14em;font-weight:700}
 .brand span{display:block;font-size:11px;letter-spacing:.08em;color:var(--dim);font-family:var(--mono);margin-top:1px}
-.nav nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+.nav nav{margin-inline-start:auto;display:flex;gap:28px;align-items:center}
 .nav nav a{
   color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;
   position:relative;padding:4px 0;transition:color 160ms var(--ease-out);
@@ -92,8 +93,23 @@ header{
   .btn-gold:hover{background:var(--gold-ink)}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold-ink)}
 }
-.nav .btn{margin-left:4px}
+.nav .btn{margin-inline-start:4px}
 @media (max-width:760px){.nav nav a{display:none}}
+
+/* language switcher */
+.langsw{display:flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;flex:0 0 auto}
+.langsw button{
+  background:transparent;border:none;color:var(--mut);cursor:pointer;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;
+  padding:7px 11px;
+  transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out),transform 160ms var(--ease-out);
+}
+.langsw button:active{transform:scale(.96)}
+.langsw button[aria-pressed="true"]{background:var(--gold);color:#171106}
+@media (hover:hover) and (pointer:fine){
+  .langsw button:hover{color:var(--ink)}
+  .langsw button[aria-pressed="true"]:hover{color:#171106}
+}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:96px 0 88px;overflow:hidden}
@@ -139,6 +155,7 @@ h1 .hl{color:var(--gold-ink)}
   background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;
   box-shadow:0 32px 64px -24px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4);
   overflow:hidden;font-family:var(--mono);
+  direction:ltr;text-align:left;
 }
 .console-bar{
   display:flex;align-items:center;gap:8px;padding:12px 16px;
@@ -146,8 +163,8 @@ h1 .hl{color:var(--gold-ink)}
 }
 .dot{width:11px;height:11px;border-radius:50%}
 .dot.r{background:#3a2320}.dot.y{background:#3a3220}.dot.g{background:#20362a}
-.console-bar span{margin-left:8px;font-size:12px;color:var(--dim);letter-spacing:.04em}
-.console-bar em{margin-left:auto;font-style:normal;font-size:11px;color:var(--grn);border:1px solid rgba(70,201,140,.35);padding:2px 8px;border-radius:999px}
+.console-bar span{margin-inline-start:8px;font-size:12px;color:var(--dim);letter-spacing:.04em}
+.console-bar em{margin-inline-start:auto;font-style:normal;font-size:11px;color:var(--grn);border:1px solid rgba(70,201,140,.35);padding:2px 8px;border-radius:999px}
 .console-body{padding:20px 20px 22px;font-size:13px;line-height:1.85;overflow-x:auto}
 .console-body p{white-space:nowrap}
 .c-cmd{color:var(--ink)} .c-cmd::before{content:"$ ";color:var(--gold)}
@@ -182,8 +199,9 @@ h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spac
   animation:travel 5.2s linear infinite;
 }
 @keyframes travel{0%{left:6%;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(94% - 7px);opacity:0}}
+[dir="rtl"] .gate::after{display:none}
 .step{
-  position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);
+  position:relative;text-align:start;background:var(--panel);border:1px solid var(--line);
   border-radius:14px;padding:20px;cursor:pointer;color:var(--ink);font-family:var(--sans);
   transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out),background-color 200ms var(--ease-out);
 }
@@ -202,7 +220,7 @@ h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spac
 @media (max-width:900px){.gate{grid-template-columns:repeat(2,1fr)}.gate::before,.gate::after{display:none}}
 @media (max-width:520px){.gate{grid-template-columns:1fr}}
 .gate-detail{
-  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;
+  border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px;
   background:var(--panel);padding:24px 28px;margin-bottom:56px;
   transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);
 }
@@ -248,8 +266,8 @@ h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spac
 @media (max-width:820px){.duo{grid-template-columns:1fr}}
 .duo .card h3{font-size:21px}
 .duo ul{list-style:none;margin-top:16px;display:grid;gap:10px}
-.duo li{color:var(--mut);font-size:15px;padding-left:22px;position:relative}
-.duo li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.duo li{color:var(--mut);font-size:15px;padding-inline-start:22px;position:relative}
+.duo li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
 .duo li b{color:var(--ink);font-weight:600}
 .local-line{
   margin-top:24px;border:1px solid rgba(217,164,65,.35);background:rgba(217,164,65,.05);
@@ -283,11 +301,12 @@ h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spac
 .gstep p b{color:var(--ink)}
 .codeblock{
   margin-top:40px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;
+  direction:ltr;text-align:left;
 }
 .codeblock-bar{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .codeblock-bar span{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.05em}
 .copy{
-  margin-left:auto;background:transparent;border:1px solid var(--line-2);color:var(--mut);
+  margin-inline-start:auto;background:transparent;border:1px solid var(--line-2);color:var(--mut);
   font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;
   transition:transform 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out);
 }
@@ -304,7 +323,7 @@ h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spac
 .ethics .mono{color:#f0927f;font-size:12px;letter-spacing:.16em;white-space:nowrap;padding-top:4px}
 .ethics p{color:var(--mut);font-size:16px;max-width:64em}
 .ethics p b{color:var(--ink)}
-@media (max-width:700px){.ethics{flex-direction:column;gap:12px}}
+@media (max-width:700px){.ethics{flex-direction:column;gap:12px}.ethics .mono{white-space:normal}}
 footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-2)}
 .foot{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
 .foot .who{max-width:420px}
@@ -326,24 +345,51 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
   .gate::after{animation:none;display:none}
   .btn,.step,.card,.copy{transition:none}
 }
+
+/* ---------- Arabic / RTL ---------- */
+html[lang="ar"]{
+  --sans:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+}
+html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.3}
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .sec-tag,
+html[lang="ar"] .card .ic,
+html[lang="ar"] .pipe-stage,
+html[lang="ar"] .tag,
+html[lang="ar"] .chip,
+html[lang="ar"] .gate-detail .mono,
+html[lang="ar"] .local-line .mono,
+html[lang="ar"] .ethics .mono,
+html[lang="ar"] .foot nav .mono{
+  font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:600;
+}
+html[lang="ar"] .brand b{letter-spacing:.04em}
+html[lang="ar"] .brand span{letter-spacing:0}
+html[lang="ar"] .stat .big{letter-spacing:0}
+html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Yuba — home">
-      <span class="mark">ⵢ</span>
+    <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="Yuba — home">
+      <span class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#d9a441" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 4 41 9.5V22c0 10.2-6.9 17.8-17 21.5C13.9 39.8 7 32.2 7 22V9.5Z" stroke-width="2.6"/><path d="M24 14v18M24 20l-6.5-5M24 20l6.5-5M24 32l-6 4.5M24 32l6 4.5" stroke-width="2.8"/></svg></span>
       <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#gate">The gate</a>
-      <a href="#tools">Tools</a>
-      <a href="#runs">Where it runs</a>
-      <a href="#start">Get started</a>
+    <nav data-i18n-aria="nav_aria" aria-label="Sections">
+      <a href="#gate" data-i18n="nav_gate">The gate</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#runs" data-i18n="nav_runs">Where it runs</a>
+      <a href="#start" data-i18n="nav_start">Get started</a>
       <a class="btn btn-gold btn-sm" href="https://github.com/Benyahya7/yuba">GitHub</a>
     </nav>
+    <div class="langsw" role="group" aria-label="Language / Langue / اللغة">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
   </div>
 </header>
 
@@ -352,42 +398,42 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow enter" style="--d:0ms">AI-assisted penetration testing</p>
-      <h1 class="enter" style="--d:60ms">A pentest platform that <span class="hl">cannot run</span> without signed permission.</h1>
-      <p class="lede enter" style="--d:120ms">Yuba plans and runs security checks against systems you own — but the paperwork is not a policy, it is <b>cryptography</b>. No signed scope, no mission. No human approver, no run. Every action lands in an audit log that cannot be quietly edited.</p>
+      <p class="eyebrow enter" style="--d:0ms" data-i18n="hero_eyebrow">AI-assisted penetration testing</p>
+      <h1 class="enter" style="--d:60ms" data-i18n="hero_h1">A pentest platform that <span class="hl">cannot run</span> without signed permission.</h1>
+      <p class="lede enter" style="--d:120ms" data-i18n="hero_lede">Yuba plans and runs security checks against systems you own — but the paperwork is not a policy, it is <b>cryptography</b>. No signed scope, no mission. No human approver, no run. Every action lands in an audit log that cannot be quietly edited.</p>
       <div class="cta-row enter" style="--d:180ms">
-        <a class="btn btn-gold" href="https://github.com/Benyahya7/yuba">View on GitHub</a>
-        <a class="btn btn-ghost" href="#start">Read the quick start</a>
+        <a class="btn btn-gold" href="https://github.com/Benyahya7/yuba" data-i18n="cta_github">View on GitHub</a>
+        <a class="btn btn-ghost" href="#start" data-i18n="cta_quick">Read the quick start</a>
       </div>
       <div class="chips enter" style="--d:240ms">
-        <span class="chip"><i></i><b>27 / 27</b>&nbsp;gate proofs pass</span>
-        <span class="chip"><i></i><b>100% local</b>&nbsp;— nothing leaves your machine</span>
-        <span class="chip"><i></i>First real run&nbsp;<b>20 Dec 2026</b></span>
+        <span class="chip"><i></i><span data-i18n="chip1"><b>27 / 27</b>&nbsp;gate proofs pass</span></span>
+        <span class="chip"><i></i><span data-i18n="chip2"><b>100% local</b>&nbsp;— nothing leaves your machine</span></span>
+        <span class="chip"><i></i><span data-i18n="chip3">Audit log&nbsp;<b>tamper-evident</b></span></span>
       </div>
     </div>
 
-    <div class="console enter" style="--d:160ms" role="img" aria-label="Terminal session showing a real Yuba mission: scope signed, mission created and left pending, approver sign-off, gated run with nuclei and ffuf executing, audit chain verified intact.">
+    <div class="console enter" style="--d:160ms" role="img" data-i18n-aria="console_aria" aria-label="Terminal session showing an example Yuba mission: scope signed, mission created and left pending, approver sign-off, gated run with nuclei and ffuf executing, audit chain verified intact.">
       <div class="console-bar">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span>yuba — mission 95e95976027b</span>
-        <em>REAL RUN</em>
+        <span data-i18n="console_title">yuba — example mission</span>
+        <em data-i18n="console_badge">EXAMPLE</em>
       </div>
       <div class="console-body" aria-hidden="true">
-        <p class="c-cmd">yuba scope-sign laptop-self.json</p>
-        <p><span class="c-ok">✓ signed</span> <span class="c-dim">— Ed25519 · signature VALID</span></p>
+        <p class="c-cmd">yuba scope-sign example-scope.json</p>
+        <p data-i18n="cl2"><span class="c-ok">✓ signed</span> <span class="c-dim">— Ed25519 · signature VALID</span></p>
         <p class="c-cmd">yuba mission-create --targets 127.0.0.1 --stages recon,vuln,web</p>
-        <p><span class="c-arrow">→</span> <span class="c-dim">mission created ·</span> PENDING_APPROVAL <span class="c-dim">· nothing has run</span></p>
-        <p class="c-cmd">yuba mission-approve 95e95976027b</p>
-        <p><span class="c-ok">✓ approved</span> <span class="c-dim">— separate approver key</span></p>
-        <p class="c-cmd">yuba mission-run 95e95976027b</p>
-        <p><span class="c-ok">✓ gate re-verified</span> <span class="c-dim">— signature · approval · every target in scope</span></p>
-        <p><span class="c-arrow">→</span> <span class="c-dim">nuclei</span> ok <span class="c-dim">· ffuf</span> ok <span class="c-dim">· nmap</span> <span class="c-bad">not installed — reported, not faked</span></p>
-        <p class="c-cmd">yuba audit-verify 95e95976027b</p>
-        <p><span class="c-ok">✓ audit chain intact</span> <span class="c-dim">— 9 entries · hash-chained</span></p>
+        <p data-i18n="cl4"><span class="c-arrow">→</span> <span class="c-dim">mission created ·</span> PENDING_APPROVAL <span class="c-dim">· nothing has run</span></p>
+        <p class="c-cmd">yuba mission-approve 9f2e7a41bc08</p>
+        <p data-i18n="cl6"><span class="c-ok">✓ approved</span> <span class="c-dim">— separate approver key</span></p>
+        <p class="c-cmd">yuba mission-run 9f2e7a41bc08</p>
+        <p data-i18n="cl8"><span class="c-ok">✓ gate re-verified</span> <span class="c-dim">— signature · approval · every target in scope</span></p>
+        <p data-i18n="cl9"><span class="c-arrow">→</span> <span class="c-dim">nuclei</span> ok <span class="c-dim">· ffuf</span> ok <span class="c-dim">· nmap</span> <span class="c-bad">not installed — reported, not faked</span></p>
+        <p class="c-cmd">yuba audit-verify 9f2e7a41bc08</p>
+        <p data-i18n="cl11"><span class="c-ok">✓ audit chain intact</span> <span class="c-dim">— 9 entries · hash-chained</span></p>
       </div>
       <div class="console-foot">
-        <span><b>Target</b> 127.0.0.1 — the author's own laptop</span>
-        <span><b>Findings</b> 0 — an honest zero</span>
+        <span><b data-i18n="cf_target_l">Target</b> <span data-i18n="cf_target">127.0.0.1 — a test machine you own</span></span>
+        <span><b data-i18n="cf_find_l">Findings</b> <span data-i18n="cf_find">reported exactly as the tools find them — nothing invented</span></span>
       </div>
     </div>
   </div>
@@ -397,31 +443,31 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section id="gate">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-tag">The gate</p>
-      <h2>Four locks. Every run picks all four.</h2>
-      <p>Most scanners ask you to be careful. Yuba makes carelessness impossible to execute: the runner re-verifies everything, every time, before a single tool starts. Pick a step to see what it checks.</p>
+      <p class="sec-tag" data-i18n="gate_tag">The gate</p>
+      <h2 data-i18n="gate_h2">Four locks. Every run picks all four.</h2>
+      <p data-i18n="gate_p">Most scanners ask you to be careful. Yuba makes carelessness impossible to execute: the runner re-verifies everything, every time, before a single tool starts. Pick a step to see what it checks.</p>
     </div>
 
-    <div class="gate rv" role="tablist" aria-label="How the Yuba gate works">
+    <div class="gate rv" role="tablist" data-i18n-aria="gate_aria" aria-label="How the Yuba gate works">
       <button class="step" role="tab" id="tab-1" aria-selected="true" aria-controls="gate-panel" data-step="1">
         <span class="n">1</span>
-        <h3>Sign the scope</h3>
-        <p>The targets and allowed stages, signed with the scope key.</p>
+        <h3 data-i18n="gs1_h">Sign the scope</h3>
+        <p data-i18n="gs1_p">The targets and allowed stages, signed with the scope key.</p>
       </button>
       <button class="step" role="tab" id="tab-2" aria-selected="false" aria-controls="gate-panel" data-step="2">
         <span class="n">2</span>
-        <h3>Create the mission</h3>
-        <p>Built only from a valid signed scope. It waits. Nothing runs.</p>
+        <h3 data-i18n="gs2_h">Create the mission</h3>
+        <p data-i18n="gs2_p">Built only from a valid signed scope. It waits. Nothing runs.</p>
       </button>
       <button class="step" role="tab" id="tab-3" aria-selected="false" aria-controls="gate-panel" data-step="3">
         <span class="n">3</span>
-        <h3>A human approves</h3>
-        <p>A second, separate key signs off. Not the scope key. A person.</p>
+        <h3 data-i18n="gs3_h">A human approves</h3>
+        <p data-i18n="gs3_p">A second, separate key signs off. Not the scope key. A person.</p>
       </button>
       <button class="step" role="tab" id="tab-4" aria-selected="false" aria-controls="gate-panel" data-step="4">
         <span class="n">4</span>
-        <h3>Run — re-verified</h3>
-        <p>Signature, approval and every target checked again at run time.</p>
+        <h3 data-i18n="gs4_h">Run — re-verified</h3>
+        <p data-i18n="gs4_p">Signature, approval and every target checked again at run time.</p>
       </button>
     </div>
 
@@ -432,24 +478,24 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 
     <div class="cards">
       <article class="card rv" style="--d:0ms">
-        <span class="ic">Ed25519 · Scope policy</span>
-        <h3>Permission you can verify, not just read</h3>
-        <p>A scope is a signed statement of what may be tested. Yuba checks the signature cryptographically — <b>a tampered or unsigned scope is rejected</b>, every time, by the machine itself.</p>
+        <span class="ic" data-i18n="card1_ic">Ed25519 · Scope policy</span>
+        <h3 data-i18n="card1_h">Permission you can verify, not just read</h3>
+        <p data-i18n="card1_p">A scope is a signed statement of what may be tested. Yuba checks the signature cryptographically — <b>a tampered or unsigned scope is rejected</b>, every time, by the machine itself.</p>
       </article>
       <article class="card rv" style="--d:60ms">
-        <span class="ic">Two keys · Two roles</span>
-        <h3>The approver is a different key</h3>
-        <p>Whoever signs the scope cannot approve the mission. Approval needs a <b>separate approver key</b> — the same separation of duties a bank uses, enforced by the runner, not by trust.</p>
+        <span class="ic" data-i18n="card2_ic">Two keys · Two roles</span>
+        <h3 data-i18n="card2_h">The approver is a different key</h3>
+        <p data-i18n="card2_p">Whoever signs the scope cannot approve the mission. Approval needs a <b>separate approver key</b> — the same separation of duties a bank uses, enforced by the runner, not by trust.</p>
       </article>
       <article class="card rv" style="--d:0ms">
-        <span class="ic">Hash-chained · Append-only</span>
-        <h3>An audit log that shows tampering</h3>
-        <p>Every step — signing, creation, approval, each tool run — is appended to a <b>hash-chained log</b>. Change or delete an old entry and the chain breaks in a way anyone can verify.</p>
+        <span class="ic" data-i18n="card3_ic">Hash-chained · Append-only</span>
+        <h3 data-i18n="card3_h">An audit log that shows tampering</h3>
+        <p data-i18n="card3_p">Every step — signing, creation, approval, each tool run — is appended to a <b>hash-chained log</b>. Change or delete an old entry and the chain breaks in a way anyone can verify.</p>
       </article>
       <article class="card rv" style="--d:60ms">
-        <span class="ic">Agents · Suggest-only</span>
-        <h3>AI that advises, never executes</h3>
-        <p>Six agents read the findings and write suggestions for what to check next. They have <b>no execute path</b> — a human still creates and approves any follow-up mission through the same gate.</p>
+        <span class="ic" data-i18n="card4_ic">Agents · Suggest-only</span>
+        <h3 data-i18n="card4_h">AI that advises, never executes</h3>
+        <p data-i18n="card4_p">Six agents read the findings and write suggestions for what to check next. They have <b>no execute path</b> — a human still creates and approves any follow-up mission through the same gate.</p>
       </article>
     </div>
   </div>
@@ -458,35 +504,35 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section id="tools" class="alt">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-tag">The pipeline</p>
-      <h2>Proven tools, behind the gate.</h2>
-      <p>Yuba drives the standard open-source engines — the same ones professionals use — and normalises everything they find into severity-scored findings a non-specialist can read. A missing tool is reported honestly as unavailable. It is never silently skipped, and its results are never invented.</p>
+      <p class="sec-tag" data-i18n="tools_tag">The pipeline</p>
+      <h2 data-i18n="tools_h2">Proven tools, behind the gate.</h2>
+      <p data-i18n="tools_p">Yuba drives the standard open-source engines — the same ones professionals use — and normalises everything they find into severity-scored findings a non-specialist can read. A missing tool is reported honestly as unavailable. It is never silently skipped, and its results are never invented.</p>
     </div>
 
     <div class="pipe rv">
       <div class="pipe-row">
-        <div class="pipe-stage">Recon<small>See what is running</small></div>
-        <div class="pipe-tools"><b>nmap</b><span>— maps open ports and services on the target.</span></div>
-        <span class="tag">Stage · recon</span>
+        <div class="pipe-stage"><span data-i18n="t1_stage">Recon</span><small data-i18n="t1_small">See what is running</small></div>
+        <div class="pipe-tools"><b>nmap</b><span data-i18n="t1_desc">— maps open ports and services on the target.</span></div>
+        <span class="tag" data-i18n="t1_tag">Stage · recon</span>
       </div>
       <div class="pipe-row">
-        <div class="pipe-stage">Vuln<small>Known weaknesses</small></div>
-        <div class="pipe-tools"><b>nuclei</b><span>— template-based checks for known vulnerabilities and misconfigurations.</span></div>
-        <span class="tag">Stage · vuln</span>
+        <div class="pipe-stage"><span data-i18n="t2_stage">Vuln</span><small data-i18n="t2_small">Known weaknesses</small></div>
+        <div class="pipe-tools"><b>nuclei</b><span data-i18n="t2_desc">— template-based checks for known vulnerabilities and misconfigurations.</span></div>
+        <span class="tag" data-i18n="t2_tag">Stage · vuln</span>
       </div>
       <div class="pipe-row">
-        <div class="pipe-stage">Web<small>Website checks</small></div>
-        <div class="pipe-tools"><b>nikto</b><span>— web server scanner.</span>&nbsp;<b>ffuf</b><span>— finds hidden pages and directories.</span></div>
-        <span class="tag">Stage · web</span>
+        <div class="pipe-stage"><span data-i18n="t3_stage">Web</span><small data-i18n="t3_small">Website checks</small></div>
+        <div class="pipe-tools"><b>nikto</b><span data-i18n="t3a_desc">— web server scanner.</span>&nbsp;<b>ffuf</b><span data-i18n="t3b_desc">— finds hidden pages and directories.</span></div>
+        <span class="tag" data-i18n="t3_tag">Stage · web</span>
       </div>
       <div class="pipe-row">
-        <div class="pipe-stage">Exploit-SQL<small>Database break-in test</small></div>
-        <div class="pipe-tools"><b>sqlmap</b><span>— SQL injection testing, only when the signed scope lists this stage by name.</span></div>
-        <span class="tag lock">Locked · own stage</span>
+        <div class="pipe-stage"><span data-i18n="t4_stage">Exploit-SQL</span><small data-i18n="t4_small">Database break-in test</small></div>
+        <div class="pipe-tools"><b>sqlmap</b><span data-i18n="t4_desc">— SQL injection testing, only when the signed scope lists this stage by name.</span></div>
+        <span class="tag lock" data-i18n="t4_tag">Locked · own stage</span>
       </div>
     </div>
 
-    <p class="rv" style="margin-top:24px;color:var(--mut);font-size:15px;max-width:64em">Allowing the <span class="mono" style="color:var(--ink)">web</span> or <span class="mono" style="color:var(--ink)">vuln</span> stage does <b style="color:var(--ink)">not</b> unlock sqlmap. The database test stays behind its own stage — <span class="mono" style="color:var(--ink)">exploit-sql</span> — and in the web page it is a separate, clearly marked option that stays off unless you switch it on.</p>
+    <p class="rv" style="margin-top:24px;color:var(--mut);font-size:15px;max-width:64em" data-i18n="tools_note">Allowing the <span class="mono" style="color:var(--ink)">web</span> or <span class="mono" style="color:var(--ink)">vuln</span> stage does <b style="color:var(--ink)">not</b> unlock sqlmap. The database test stays behind its own stage — <span class="mono" style="color:var(--ink)">exploit-sql</span> — and in the web page it is a separate, clearly marked option that stays off unless you switch it on.</p>
   </div>
 </section>
 
@@ -494,37 +540,37 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section id="runs">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-tag">Where it runs</p>
-      <h2>Your desk is the control room.</h2>
-      <p>No cloud account, no server to rent, no data sent anywhere. Yuba runs on an ordinary Windows computer, with an optional Kali Linux worker for the full Linux toolset.</p>
+      <p class="sec-tag" data-i18n="runs_tag">Where it runs</p>
+      <h2 data-i18n="runs_h2">Your desk is the control room.</h2>
+      <p data-i18n="runs_p">No cloud account, no server to rent, no data sent anywhere. Yuba runs on an ordinary Windows computer, with an optional Kali Linux worker for the full Linux toolset.</p>
     </div>
 
     <div class="duo">
       <article class="card rv" style="--d:0ms">
-        <span class="ic">Windows · Control</span>
-        <h3>Double-click. It opens a web page.</h3>
-        <p>Start Yuba with <b>Yuba.bat</b> and it serves a plain-language page on your own machine — only your computer can see it.</p>
+        <span class="ic" data-i18n="run1_ic">Windows · Control</span>
+        <h3 data-i18n="run1_h">Double-click. It opens a web page.</h3>
+        <p data-i18n="run1_p">Start Yuba with <b>Yuba.bat</b> and it serves a plain-language page on your own machine — only your computer can see it.</p>
         <ul>
-          <li><b>One-click setup</b> creates the safety keys on your computer.</li>
-          <li><b>“Get the free tools”</b> downloads the portable engines from their official homes. Downloading never runs them.</li>
-          <li><b>Plain words throughout</b> — start a check, approve it, run it, read findings written as sentences with a risk level.</li>
+          <li data-i18n="run1_l1"><b>One-click setup</b> creates the safety keys on your computer.</li>
+          <li data-i18n="run1_l2"><b>“Get the free tools”</b> downloads the portable engines from their official homes. Downloading never runs them.</li>
+          <li data-i18n="run1_l3"><b>Plain words throughout</b> — start a check, approve it, run it, read findings written as sentences with a risk level.</li>
         </ul>
       </article>
       <article class="card rv" style="--d:60ms">
-        <span class="ic">Kali Linux · Worker</span>
-        <h3>The pro option, same gate.</h3>
-        <p>Point Yuba at a Kali Linux machine and the tools run there over SSH — for the engines that are native to Linux.</p>
+        <span class="ic" data-i18n="run2_ic">Kali Linux · Worker</span>
+        <h3 data-i18n="run2_h">The pro option, same gate.</h3>
+        <p data-i18n="run2_p">Point Yuba at a Kali Linux machine and the tools run there over SSH — for the engines that are native to Linux.</p>
         <ul>
-          <li><b>The gate is re-checked on the Kali side</b> before anything executes — the dispatcher trusts nothing.</li>
-          <li><b>Strict host-key checking</b> against a known-hosts file you control.</li>
-          <li><b>No configuration, no connection</b> — unconfigured, it fails cleanly and attempts nothing.</li>
+          <li data-i18n="run2_l1"><b>The gate is re-checked on the Kali side</b> before anything executes — the dispatcher trusts nothing.</li>
+          <li data-i18n="run2_l2"><b>Strict host-key checking</b> against a known-hosts file you control.</li>
+          <li data-i18n="run2_l3"><b>No configuration, no connection</b> — unconfigured, it fails cleanly and attempts nothing.</li>
         </ul>
       </article>
     </div>
 
     <div class="local-line rv">
-      <span class="mono">100% LOCAL</span>
-      <p>Keys, scopes, missions, findings and the audit log <b>live on your machine</b>. The AI agents are rule-based and offline. Nothing about your targets is uploaded anywhere.</p>
+      <span class="mono" data-i18n="local_l">100% LOCAL</span>
+      <p data-i18n="local_p">Keys, scopes, missions, findings and the audit log <b>live on your machine</b>. The AI agents are rule-based and offline. Nothing about your targets is uploaded anywhere.</p>
     </div>
   </div>
 </section>
@@ -533,25 +579,25 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section id="proof" class="alt">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-tag">Proof, not promises</p>
-      <h2>Tested like it matters — because it does.</h2>
-      <p>A safety gate that only works in the demo is worse than none. Yuba ships with a proof suite that attacks its own gate, and it has already run for real.</p>
+      <p class="sec-tag" data-i18n="proof_tag">Proof, not promises</p>
+      <h2 data-i18n="proof_h2">Tested like it matters — because it does.</h2>
+      <p data-i18n="proof_p">A safety gate that only works in the demo is worse than none. Yuba ships with a proof suite that attacks its own gate.</p>
     </div>
     <div class="stats">
       <article class="stat rv" style="--d:0ms">
         <p class="big">27<em>/27</em></p>
-        <h3>Gate proofs pass</h3>
-        <p>Unsigned scope — refused. Tampered scope — refused. Unapproved mission — refused. Target outside the signed scope — refused, even with approval. Tampered audit log — detected.</p>
+        <h3 data-i18n="st1_h">Gate proofs pass</h3>
+        <p data-i18n="st1_p">Unsigned scope — refused. Tampered scope — refused. Unapproved mission — refused. Target outside the signed scope — refused, even with approval. Tampered audit log — detected.</p>
       </article>
       <article class="stat rv" style="--d:60ms">
-        <p class="big">2026</p>
-        <h3>First real run: 20 December</h3>
-        <p>On the author's own laptop: keys generated on the machine, scope signed for that machine only, mission approved and run end-to-end. Nuclei and ffuf really executed; the audit chain verified intact afterwards.</p>
+        <p class="big" data-i18n="st2_big">2<em> keys</em></p>
+        <h3 data-i18n="st2_h">Two keys, two roles</h3>
+        <p data-i18n="st2_p">Scope signing and mission approval use separate Ed25519 keys. Neither key on its own can take a mission from idea to execution.</p>
       </article>
       <article class="stat rv" style="--d:120ms">
         <p class="big">0</p>
-        <h3>Findings — an honest zero</h3>
-        <p>The laptop had no web server listening, so the web engines found nothing, and Yuba said exactly that. No filler, no invented results. That is the point of the tool.</p>
+        <h3 data-i18n="st3_h">Invented results</h3>
+        <p data-i18n="st3_p">When a tool is missing, Yuba reports it as unavailable; when a check finds nothing, it reports zero. No filler, no invented findings — ever.</p>
       </article>
     </div>
   </div>
@@ -561,38 +607,38 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section id="start">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-tag">Get started</p>
-      <h2>Running in five steps. No Linux required.</h2>
-      <p>The Windows quick start from the README. The command-line flow underneath uses the same gate — the full version is in the repository.</p>
+      <p class="sec-tag" data-i18n="start_tag">Get started</p>
+      <h2 data-i18n="start_h2">Running in five steps. No Linux required.</h2>
+      <p data-i18n="start_p">The Windows quick start from the README. The command-line flow underneath uses the same gate — the full version is in the repository.</p>
     </div>
 
     <div class="steps rv">
       <div class="gstep"><span class="num"></span><div>
-        <h3>Install Python</h3>
-        <p>Free, from python.org. On the installer screen, tick <b>“Add python.exe to PATH.”</b></p>
+        <h3 data-i18n="s1_h">Install Python</h3>
+        <p data-i18n="s1_p">Free, from python.org. On the installer screen, tick <b>“Add python.exe to PATH.”</b></p>
       </div></div>
       <div class="gstep"><span class="num"></span><div>
-        <h3>Download Yuba</h3>
-        <p>On GitHub: <b>Code → Download ZIP</b>, and unzip it anywhere — your Documents folder is fine.</p>
+        <h3 data-i18n="s2_h">Download Yuba</h3>
+        <p data-i18n="s2_p">On GitHub: <b>Code → Download ZIP</b>, and unzip it anywhere — your Documents folder is fine.</p>
       </div></div>
       <div class="gstep"><span class="num"></span><div>
-        <h3>Double-click Yuba.bat</h3>
-        <p>A small window opens and prints the page address. Leave it open while you use Yuba; close it to stop.</p>
+        <h3 data-i18n="s3_h">Double-click Yuba.bat</h3>
+        <p data-i18n="s3_p">A small window opens and prints the page address. Leave it open while you use Yuba; close it to stop.</p>
       </div></div>
       <div class="gstep"><span class="num"></span><div>
-        <h3>Set up, then get the tools</h3>
-        <p>Open the page, click <b>Set up Yuba</b> once, then <b>Get the free tools</b>. The program scan (nmap) is the one exception — it needs its official installer, and the Tools section links to it on nmap.org.</p>
+        <h3 data-i18n="s4_h">Set up, then get the tools</h3>
+        <p data-i18n="s4_p">Open the page, click <b>Set up Yuba</b> once, then <b>Get the free tools</b>. The program scan (nmap) is the one exception — it needs its official installer, and the Tools section links to it on nmap.org.</p>
       </div></div>
       <div class="gstep"><span class="num"></span><div>
-        <h3>Start a check</h3>
-        <p>Type the address of a machine <b>you own or are authorised to test</b>, approve the check, run it, and read the findings in plain English.</p>
+        <h3 data-i18n="s5_h">Start a check</h3>
+        <p data-i18n="s5_p">Type the address of a machine <b>you own or are authorised to test</b>, approve the check, run it, and read the findings in plain English.</p>
       </div></div>
     </div>
 
     <div class="codeblock rv">
       <div class="codeblock-bar">
-        <span>command line — the same gate, no shortcuts</span>
-        <button class="copy" id="copyBtn" type="button">COPY</button>
+        <span data-i18n="code_bar">command line — the same gate, no shortcuts</span>
+        <button class="copy" id="copyBtn" type="button" data-i18n="copy">COPY</button>
       </div>
       <pre id="cliCode"><span class="k">python -m yuba.cli keygen</span>                 <span class="cm"># create signer + approver keys</span>
 <span class="k">python -m yuba.cli scope-sign</span> examples/scope.example.json
@@ -609,8 +655,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
 <section style="padding-top:0">
   <div class="wrap">
     <div class="ethics rv">
-      <span class="mono">⚠ AUTHORIZED USE ONLY</span>
-      <p>Yuba exists to test systems <b>you own or are explicitly authorised to test</b>. Scanning systems without authorisation is illegal in most jurisdictions. Yuba is built so that running a scan without the signed paperwork is not merely discouraged — it is <b>technically blocked</b>. The author accepts no responsibility for misuse.</p>
+      <span class="mono" data-i18n="ethics_l">⚠ AUTHORIZED USE ONLY</span>
+      <p data-i18n="ethics_p">Yuba exists to test systems <b>you own or are explicitly authorised to test</b>. Scanning systems without authorisation is illegal in most jurisdictions. Yuba is built so that running a scan without the signed paperwork is not merely discouraged — it is <b>technically blocked</b>. The author accepts no responsibility for misuse.</p>
     </div>
   </div>
 </section>
@@ -621,28 +667,28 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
   <div class="wrap">
     <div class="foot">
       <div class="who">
-        <a class="brand" href="#top" aria-label="Yuba — back to top">
-          <span class="mark">ⵢ</span>
+        <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="Yuba — back to top">
+          <span class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#d9a441" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 4 41 9.5V22c0 10.2-6.9 17.8-17 21.5C13.9 39.8 7 32.2 7 22V9.5Z" stroke-width="2.6"/><path d="M24 14v18M24 20l-6.5-5M24 20l6.5-5M24 32l-6 4.5M24 32l6 4.5" stroke-width="2.8"/></svg></span>
           <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
         </a>
-        <p>Named after <b style="color:var(--ink)">Juba</b>, king of Numidia. An AI-assisted penetration-testing platform whose first feature is restraint: signed scopes, a human approver, and a log that cannot be quietly edited.</p>
+        <p data-i18n="foot_who">Named after <b style="color:var(--ink)">Juba</b>, king of Numidia. An AI-assisted penetration-testing platform whose first feature is restraint: signed scopes, a human approver, and a log that cannot be quietly edited.</p>
       </div>
-      <nav aria-label="Project">
-        <span class="mono">Project</span>
-        <a href="https://github.com/Benyahya7/yuba">GitHub repository</a>
-        <a href="https://github.com/Benyahya7/yuba#quick-start">README quick start</a>
-        <a href="https://github.com/Benyahya7/yuba/blob/main/BUILD_LOG.md">Build log</a>
+      <nav data-i18n-aria="foot_proj_aria" aria-label="Project">
+        <span class="mono" data-i18n="foot_proj_h">Project</span>
+        <a href="https://github.com/Benyahya7/yuba" data-i18n="fl_gh">GitHub repository</a>
+        <a href="https://github.com/Benyahya7/yuba#quick-start" data-i18n="fl_readme">README quick start</a>
+        <a href="https://github.com/Benyahya7/yuba/blob/main/BUILD_LOG.md" data-i18n="fl_log">Build log</a>
       </nav>
-      <nav aria-label="On this page">
-        <span class="mono">On this page</span>
-        <a href="#gate">The gate</a>
-        <a href="#tools">Tools &amp; stages</a>
-        <a href="#start">Get started</a>
+      <nav data-i18n-aria="foot_page_aria" aria-label="On this page">
+        <span class="mono" data-i18n="foot_page_h">On this page</span>
+        <a href="#gate" data-i18n="fl_gate">The gate</a>
+        <a href="#tools" data-i18n="fl_tools">Tools &amp; stages</a>
+        <a href="#start" data-i18n="fl_start">Get started</a>
       </nav>
     </div>
     <div class="legal">
       <span>© 2026 Soufiane Ait benyahya</span>
-      <span>Authorized targets only · Ethical use only · Runs 100% locally</span>
+      <span data-i18n="legal_r">Authorized targets only · Ethical use only · Runs 100% locally</span>
     </div>
   </div>
 </footer>
@@ -660,55 +706,388 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-
     if(io){ io.observe(el); } else { el.classList.add("in"); }
   });
 
-  /* Gate stepper */
-  var details = {
-    "1": { tag:"Step 1 — Sign the scope",
-      html:"A scope is a small file that names <b>exactly which addresses may be tested</b> and <b>which kinds of checks are allowed</b>. It only counts once it carries an <b>Ed25519 signature</b> from the scope signer's key. Edit one byte afterwards and the signature fails — a mission built on it is refused." },
-    "2": { tag:"Step 2 — Create the mission",
-      html:"A mission can only be created from a scope whose signature verifies. It is born in the state <b>PENDING_APPROVAL</b> — creating a check <b>runs nothing</b>. It sits there, visible and recorded in the audit log, until a human decides." },
-    "3": { tag:"Step 3 — A human approves",
-      html:"Approval is a signature from a <b>second, separate key</b> — the approver key, held apart from the scope signer. One person with one key cannot take a mission from idea to execution. <b>No approval, no run</b> — the runner will refuse it outright." },
-    "4": { tag:"Step 4 — Run, re-verified",
-      html:"At run time the runner checks <b>everything again</b>: the scope signature, the approval, and that <b>every target sits inside the signed scope</b>. The dispatcher — local, or on Kali over SSH — re-checks the same gate before any tool starts. All-or-nothing: one bad check, nothing runs." }
+  /* ================= i18n ================= */
+  var I18N = {
+  en: {
+    "__title":"Yuba — Penetration testing that cannot run without permission",
+    "__desc":"Yuba — an AI-assisted penetration-testing platform that cannot run without signed permission. Ed25519-signed scopes, a separate human approver, and a tamper-evident audit log. 100% local. Authorized targets only.",
+    "skip":"Skip to content",
+    "brand_aria":"Yuba — home",
+    "nav_aria":"Sections",
+    "nav_gate":"The gate","nav_tools":"Tools","nav_runs":"Where it runs","nav_start":"Get started",
+    "hero_eyebrow":"AI-assisted penetration testing",
+    "hero_h1":"A pentest platform that <span class=\"hl\">cannot run</span> without signed permission.",
+    "hero_lede":"Yuba plans and runs security checks against systems you own — but the paperwork is not a policy, it is <b>cryptography</b>. No signed scope, no mission. No human approver, no run. Every action lands in an audit log that cannot be quietly edited.",
+    "cta_github":"View on GitHub","cta_quick":"Read the quick start",
+    "chip1":"<b>27 / 27</b>&nbsp;gate proofs pass",
+    "chip2":"<b>100% local</b>&nbsp;— nothing leaves your machine",
+    "chip3":"Audit log&nbsp;<b>tamper-evident</b>",
+    "console_aria":"Terminal session showing an example Yuba mission: scope signed, mission created and left pending, approver sign-off, gated run with nuclei and ffuf executing, audit chain verified intact.",
+    "console_title":"yuba — example mission",
+    "console_badge":"EXAMPLE",
+    "cl2":"<span class=\"c-ok\">✓ signed</span> <span class=\"c-dim\">— Ed25519 · signature VALID</span>",
+    "cl4":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">mission created ·</span> PENDING_APPROVAL <span class=\"c-dim\">· nothing has run</span>",
+    "cl6":"<span class=\"c-ok\">✓ approved</span> <span class=\"c-dim\">— separate approver key</span>",
+    "cl8":"<span class=\"c-ok\">✓ gate re-verified</span> <span class=\"c-dim\">— signature · approval · every target in scope</span>",
+    "cl9":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">nuclei</span> ok <span class=\"c-dim\">· ffuf</span> ok <span class=\"c-dim\">· nmap</span> <span class=\"c-bad\">not installed — reported, not faked</span>",
+    "cl11":"<span class=\"c-ok\">✓ audit chain intact</span> <span class=\"c-dim\">— 9 entries · hash-chained</span>",
+    "cf_target_l":"Target","cf_target":"127.0.0.1 — a test machine you own",
+    "cf_find_l":"Findings","cf_find":"reported exactly as the tools find them — nothing invented",
+    "gate_tag":"The gate",
+    "gate_h2":"Four locks. Every run picks all four.",
+    "gate_p":"Most scanners ask you to be careful. Yuba makes carelessness impossible to execute: the runner re-verifies everything, every time, before a single tool starts. Pick a step to see what it checks.",
+    "gate_aria":"How the Yuba gate works",
+    "gs1_h":"Sign the scope","gs1_p":"The targets and allowed stages, signed with the scope key.",
+    "gs2_h":"Create the mission","gs2_p":"Built only from a valid signed scope. It waits. Nothing runs.",
+    "gs3_h":"A human approves","gs3_p":"A second, separate key signs off. Not the scope key. A person.",
+    "gs4_h":"Run — re-verified","gs4_p":"Signature, approval and every target checked again at run time.",
+    "card1_ic":"Ed25519 · Scope policy","card1_h":"Permission you can verify, not just read",
+    "card1_p":"A scope is a signed statement of what may be tested. Yuba checks the signature cryptographically — <b>a tampered or unsigned scope is rejected</b>, every time, by the machine itself.",
+    "card2_ic":"Two keys · Two roles","card2_h":"The approver is a different key",
+    "card2_p":"Whoever signs the scope cannot approve the mission. Approval needs a <b>separate approver key</b> — the same separation of duties a bank uses, enforced by the runner, not by trust.",
+    "card3_ic":"Hash-chained · Append-only","card3_h":"An audit log that shows tampering",
+    "card3_p":"Every step — signing, creation, approval, each tool run — is appended to a <b>hash-chained log</b>. Change or delete an old entry and the chain breaks in a way anyone can verify.",
+    "card4_ic":"Agents · Suggest-only","card4_h":"AI that advises, never executes",
+    "card4_p":"Six agents read the findings and write suggestions for what to check next. They have <b>no execute path</b> — a human still creates and approves any follow-up mission through the same gate.",
+    "tools_tag":"The pipeline","tools_h2":"Proven tools, behind the gate.",
+    "tools_p":"Yuba drives the standard open-source engines — the same ones professionals use — and normalises everything they find into severity-scored findings a non-specialist can read. A missing tool is reported honestly as unavailable. It is never silently skipped, and its results are never invented.",
+    "t1_stage":"Recon","t1_small":"See what is running","t1_desc":"— maps open ports and services on the target.","t1_tag":"Stage · recon",
+    "t2_stage":"Vuln","t2_small":"Known weaknesses","t2_desc":"— template-based checks for known vulnerabilities and misconfigurations.","t2_tag":"Stage · vuln",
+    "t3_stage":"Web","t3_small":"Website checks","t3a_desc":"— web server scanner.","t3b_desc":"— finds hidden pages and directories.","t3_tag":"Stage · web",
+    "t4_stage":"Exploit-SQL","t4_small":"Database break-in test","t4_desc":"— SQL injection testing, only when the signed scope lists this stage by name.","t4_tag":"Locked · own stage",
+    "tools_note":"Allowing the <span class=\"mono\" style=\"color:var(--ink)\">web</span> or <span class=\"mono\" style=\"color:var(--ink)\">vuln</span> stage does <b style=\"color:var(--ink)\">not</b> unlock sqlmap. The database test stays behind its own stage — <span class=\"mono\" style=\"color:var(--ink)\">exploit-sql</span> — and in the web page it is a separate, clearly marked option that stays off unless you switch it on.",
+    "runs_tag":"Where it runs","runs_h2":"Your desk is the control room.",
+    "runs_p":"No cloud account, no server to rent, no data sent anywhere. Yuba runs on an ordinary Windows computer, with an optional Kali Linux worker for the full Linux toolset.",
+    "run1_ic":"Windows · Control","run1_h":"Double-click. It opens a web page.",
+    "run1_p":"Start Yuba with <b>Yuba.bat</b> and it serves a plain-language page on your own machine — only your computer can see it.",
+    "run1_l1":"<b>One-click setup</b> creates the safety keys on your computer.",
+    "run1_l2":"<b>“Get the free tools”</b> downloads the portable engines from their official homes. Downloading never runs them.",
+    "run1_l3":"<b>Plain words throughout</b> — start a check, approve it, run it, read findings written as sentences with a risk level.",
+    "run2_ic":"Kali Linux · Worker","run2_h":"The pro option, same gate.",
+    "run2_p":"Point Yuba at a Kali Linux machine and the tools run there over SSH — for the engines that are native to Linux.",
+    "run2_l1":"<b>The gate is re-checked on the Kali side</b> before anything executes — the dispatcher trusts nothing.",
+    "run2_l2":"<b>Strict host-key checking</b> against a known-hosts file you control.",
+    "run2_l3":"<b>No configuration, no connection</b> — unconfigured, it fails cleanly and attempts nothing.",
+    "local_l":"100% LOCAL",
+    "local_p":"Keys, scopes, missions, findings and the audit log <b>live on your machine</b>. The AI agents are rule-based and offline. Nothing about your targets is uploaded anywhere.",
+    "proof_tag":"Proof, not promises","proof_h2":"Tested like it matters — because it does.",
+    "proof_p":"A safety gate that only works in the demo is worse than none. Yuba ships with a proof suite that attacks its own gate.",
+    "st1_h":"Gate proofs pass",
+    "st1_p":"Unsigned scope — refused. Tampered scope — refused. Unapproved mission — refused. Target outside the signed scope — refused, even with approval. Tampered audit log — detected.",
+    "st2_big":"2<em> keys</em>","st2_h":"Two keys, two roles",
+    "st2_p":"Scope signing and mission approval use separate Ed25519 keys. Neither key on its own can take a mission from idea to execution.",
+    "st3_h":"Invented results",
+    "st3_p":"When a tool is missing, Yuba reports it as unavailable; when a check finds nothing, it reports zero. No filler, no invented findings — ever.",
+    "start_tag":"Get started","start_h2":"Running in five steps. No Linux required.",
+    "start_p":"The Windows quick start from the README. The command-line flow underneath uses the same gate — the full version is in the repository.",
+    "s1_h":"Install Python","s1_p":"Free, from python.org. On the installer screen, tick <b>“Add python.exe to PATH.”</b>",
+    "s2_h":"Download Yuba","s2_p":"On GitHub: <b>Code → Download ZIP</b>, and unzip it anywhere — your Documents folder is fine.",
+    "s3_h":"Double-click Yuba.bat","s3_p":"A small window opens and prints the page address. Leave it open while you use Yuba; close it to stop.",
+    "s4_h":"Set up, then get the tools","s4_p":"Open the page, click <b>Set up Yuba</b> once, then <b>Get the free tools</b>. The program scan (nmap) is the one exception — it needs its official installer, and the Tools section links to it on nmap.org.",
+    "s5_h":"Start a check","s5_p":"Type the address of a machine <b>you own or are authorised to test</b>, approve the check, run it, and read the findings in plain English.",
+    "code_bar":"command line — the same gate, no shortcuts",
+    "copy":"COPY","copied":"COPIED ✓",
+    "ethics_l":"⚠ AUTHORIZED USE ONLY",
+    "ethics_p":"Yuba exists to test systems <b>you own or are explicitly authorised to test</b>. Scanning systems without authorisation is illegal in most jurisdictions. Yuba is built so that running a scan without the signed paperwork is not merely discouraged — it is <b>technically blocked</b>. The author accepts no responsibility for misuse.",
+    "foot_who":"Named after <b style=\"color:var(--ink)\">Juba</b>, king of Numidia. An AI-assisted penetration-testing platform whose first feature is restraint: signed scopes, a human approver, and a log that cannot be quietly edited.",
+    "foot_proj_aria":"Project","foot_proj_h":"Project",
+    "fl_gh":"GitHub repository","fl_readme":"README quick start","fl_log":"Build log",
+    "foot_page_aria":"On this page","foot_page_h":"On this page",
+    "fl_gate":"The gate","fl_tools":"Tools &amp; stages","fl_start":"Get started",
+    "legal_r":"Authorized targets only · Ethical use only · Runs 100% locally"
+  },
+  fr: {
+    "__title":"Yuba — Des tests d'intrusion qui ne peuvent pas s'exécuter sans permission",
+    "__desc":"Yuba — une plateforme de tests d'intrusion assistée par IA qui ne peut pas s'exécuter sans permission signée. Périmètres signés Ed25519, approbateur humain distinct et journal d'audit infalsifiable. 100 % local. Cibles autorisées uniquement.",
+    "skip":"Aller au contenu",
+    "brand_aria":"Yuba — accueil",
+    "nav_aria":"Sections",
+    "nav_gate":"Le portail","nav_tools":"Outils","nav_runs":"Où ça tourne","nav_start":"Commencer",
+    "hero_eyebrow":"Tests d'intrusion assistés par IA",
+    "hero_h1":"Une plateforme de pentest qui <span class=\"hl\">ne peut pas s'exécuter</span> sans permission signée.",
+    "hero_lede":"Yuba planifie et exécute des contrôles de sécurité sur des systèmes qui vous appartiennent — mais les formalités ne sont pas une simple politique, c'est de la <b>cryptographie</b>. Pas de périmètre signé, pas de mission. Pas d'approbateur humain, pas d'exécution. Chaque action est inscrite dans un journal d'audit impossible à modifier discrètement.",
+    "cta_github":"Voir sur GitHub","cta_quick":"Lire le guide rapide",
+    "chip1":"<b>27 / 27</b>&nbsp;preuves du portail réussies",
+    "chip2":"<b>100 % local</b>&nbsp;— rien ne quitte votre machine",
+    "chip3":"Journal d'audit&nbsp;<b>infalsifiable</b>",
+    "console_aria":"Session terminal montrant une mission Yuba d'exemple : périmètre signé, mission créée et laissée en attente, accord de l'approbateur, exécution verrouillée avec nuclei et ffuf en action, chaîne d'audit vérifiée intacte.",
+    "console_title":"yuba — mission d'exemple",
+    "console_badge":"EXEMPLE",
+    "cl2":"<span class=\"c-ok\">✓ signé</span> <span class=\"c-dim\">— Ed25519 · signature VALIDE</span>",
+    "cl4":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">mission créée ·</span> PENDING_APPROVAL <span class=\"c-dim\">· rien n'a encore été exécuté</span>",
+    "cl6":"<span class=\"c-ok\">✓ approuvée</span> <span class=\"c-dim\">— clé d'approbation distincte</span>",
+    "cl8":"<span class=\"c-ok\">✓ portail revérifié</span> <span class=\"c-dim\">— signature · approbation · chaque cible dans le périmètre</span>",
+    "cl9":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">nuclei</span> ok <span class=\"c-dim\">· ffuf</span> ok <span class=\"c-dim\">· nmap</span> <span class=\"c-bad\">non installé — signalé, pas simulé</span>",
+    "cl11":"<span class=\"c-ok\">✓ chaîne d'audit intacte</span> <span class=\"c-dim\">— 9 entrées · chaînées par hachage</span>",
+    "cf_target_l":"Cible","cf_target":"127.0.0.1 — une machine de test qui vous appartient",
+    "cf_find_l":"Résultats","cf_find":"exactement ce que les outils rapportent — rien d'inventé",
+    "gate_tag":"Le portail",
+    "gate_h2":"Quatre verrous. Chaque exécution les ouvre tous.",
+    "gate_p":"La plupart des scanners vous demandent d'être prudent. Yuba rend l'imprudence impossible à exécuter : le moteur revérifie tout, à chaque fois, avant le démarrage du moindre outil. Choisissez une étape pour voir ce qu'elle contrôle.",
+    "gate_aria":"Comment fonctionne le portail de Yuba",
+    "gs1_h":"Signer le périmètre","gs1_p":"Les cibles et les étapes autorisées, signés avec la clé de périmètre.",
+    "gs2_h":"Créer la mission","gs2_p":"Construite uniquement à partir d'un périmètre signé valide. Elle attend. Rien ne s'exécute.",
+    "gs3_h":"Un humain approuve","gs3_p":"Une deuxième clé, distincte, donne son accord. Pas la clé de périmètre. Une personne.",
+    "gs4_h":"Exécution — revérifiée","gs4_p":"Signature, approbation et chaque cible sont revérifiées au moment de l'exécution.",
+    "card1_ic":"Ed25519 · Politique de périmètre","card1_h":"Une permission vérifiable, pas seulement lisible",
+    "card1_p":"Un périmètre est une déclaration signée de ce qui peut être testé. Yuba vérifie la signature cryptographiquement — <b>un périmètre modifié ou non signé est rejeté</b>, à chaque fois, par la machine elle-même.",
+    "card2_ic":"Deux clés · Deux rôles","card2_h":"L'approbateur est une autre clé",
+    "card2_p":"Celui qui signe le périmètre ne peut pas approuver la mission. L'approbation exige une <b>clé d'approbation distincte</b> — la même séparation des tâches qu'utilise une banque, appliquée par le moteur, pas par la confiance.",
+    "card3_ic":"Chaînage par hachage · Ajout seul","card3_h":"Un journal d'audit qui révèle les falsifications",
+    "card3_p":"Chaque étape — signature, création, approbation, chaque exécution d'outil — est ajoutée à un <b>journal chaîné par hachage</b>. Modifier ou supprimer une ancienne entrée brise la chaîne d'une façon que n'importe qui peut vérifier.",
+    "card4_ic":"Agents · Conseils uniquement","card4_h":"Une IA qui conseille, jamais qui exécute",
+    "card4_p":"Six agents lisent les résultats et rédigent des suggestions sur la suite. Ils n'ont <b>aucun chemin d'exécution</b> — un humain crée et approuve toujours toute mission de suivi par le même portail.",
+    "tools_tag":"Le pipeline","tools_h2":"Des outils éprouvés, derrière le portail.",
+    "tools_p":"Yuba pilote les moteurs open source standard — les mêmes que les professionnels — et normalise tout ce qu'ils trouvent en constats classés par gravité, lisibles par un non-spécialiste. Un outil manquant est signalé honnêtement comme indisponible. Il n'est jamais ignoré en silence, et ses résultats ne sont jamais inventés.",
+    "t1_stage":"Recon","t1_small":"Voir ce qui tourne","t1_desc":"— cartographie les ports ouverts et les services de la cible.","t1_tag":"Étape · recon",
+    "t2_stage":"Vuln","t2_small":"Faiblesses connues","t2_desc":"— contrôles par modèles des vulnérabilités et mauvaises configurations connues.","t2_tag":"Étape · vuln",
+    "t3_stage":"Web","t3_small":"Contrôles de site web","t3a_desc":"— scanner de serveur web.","t3b_desc":"— trouve les pages et répertoires cachés.","t3_tag":"Étape · web",
+    "t4_stage":"Exploit-SQL","t4_small":"Test d'intrusion de base de données","t4_desc":"— tests d'injection SQL, uniquement lorsque le périmètre signé nomme cette étape.","t4_tag":"Verrouillé · étape propre",
+    "tools_note":"Autoriser l'étape <span class=\"mono\" style=\"color:var(--ink)\">web</span> ou <span class=\"mono\" style=\"color:var(--ink)\">vuln</span> ne déverrouille <b style=\"color:var(--ink)\">pas</b> sqlmap. Le test de base de données reste derrière sa propre étape — <span class=\"mono\" style=\"color:var(--ink)\">exploit-sql</span> — et dans la page web, c'est une option séparée, clairement signalée, désactivée tant que vous ne l'activez pas.",
+    "runs_tag":"Où ça tourne","runs_h2":"Votre bureau est la salle de contrôle.",
+    "runs_p":"Aucun compte cloud, aucun serveur à louer, aucune donnée envoyée nulle part. Yuba tourne sur un ordinateur Windows ordinaire, avec un worker Kali Linux en option pour l'ensemble d'outils Linux complet.",
+    "run1_ic":"Windows · Contrôle","run1_h":"Double-cliquez. Une page web s'ouvre.",
+    "run1_p":"Lancez Yuba avec <b>Yuba.bat</b> et il sert une page en langage clair sur votre propre machine — seul votre ordinateur peut la voir.",
+    "run1_l1":"<b>Installation en un clic</b> — crée les clés de sécurité sur votre ordinateur.",
+    "run1_l2":"<b>« Récupérer les outils gratuits »</b> télécharge les moteurs portables depuis leurs sites officiels. Les télécharger ne les exécute jamais.",
+    "run1_l3":"<b>Des mots simples partout</b> — lancez un contrôle, approuvez-le, exécutez-le, lisez des résultats rédigés en phrases avec un niveau de risque.",
+    "run2_ic":"Kali Linux · Worker","run2_h":"L'option pro, même portail.",
+    "run2_p":"Pointez Yuba vers une machine Kali Linux et les outils y tournent via SSH — pour les moteurs natifs de Linux.",
+    "run2_l1":"<b>Le portail est revérifié côté Kali</b> avant toute exécution — le répartiteur ne fait confiance à rien.",
+    "run2_l2":"<b>Vérification stricte de la clé d'hôte</b> contre un fichier known-hosts que vous contrôlez.",
+    "run2_l3":"<b>Pas de configuration, pas de connexion</b> — non configuré, il échoue proprement et ne tente rien.",
+    "local_l":"100 % LOCAL",
+    "local_p":"Clés, périmètres, missions, résultats et journal d'audit <b>vivent sur votre machine</b>. Les agents IA sont à base de règles et hors ligne. Rien concernant vos cibles n'est téléversé nulle part.",
+    "proof_tag":"Des preuves, pas des promesses","proof_h2":"Testé comme si ça comptait — parce que ça compte.",
+    "proof_p":"Un portail de sécurité qui ne fonctionne que dans la démo est pire que pas de portail du tout. Yuba est livré avec une suite de preuves qui attaque son propre portail.",
+    "st1_h":"Preuves du portail réussies",
+    "st1_p":"Périmètre non signé — refusé. Périmètre modifié — refusé. Mission non approuvée — refusée. Cible hors du périmètre signé — refusée, même avec approbation. Journal d'audit falsifié — détecté.",
+    "st2_big":"2<em> clés</em>","st2_h":"Deux clés, deux rôles",
+    "st2_p":"La signature du périmètre et l'approbation de la mission utilisent des clés Ed25519 distinctes. Aucune des deux, seule, ne peut mener une mission de l'idée à l'exécution.",
+    "st3_h":"Résultats inventés",
+    "st3_p":"Quand un outil manque, Yuba le signale comme indisponible ; quand un contrôle ne trouve rien, il rapporte zéro. Aucun remplissage, aucun résultat inventé — jamais.",
+    "start_tag":"Commencer","start_h2":"Opérationnel en cinq étapes. Linux non requis.",
+    "start_p":"Le démarrage rapide Windows du README. Le flux en ligne de commande en dessous utilise le même portail — la version complète est dans le dépôt.",
+    "s1_h":"Installer Python","s1_p":"Gratuit, sur python.org. Sur l'écran d'installation, cochez <b>« Add python.exe to PATH »</b>.",
+    "s2_h":"Télécharger Yuba","s2_p":"Sur GitHub : <b>Code → Download ZIP</b>, et dézippez où vous voulez — votre dossier Documents convient très bien.",
+    "s3_h":"Double-cliquer Yuba.bat","s3_p":"Une petite fenêtre s'ouvre et affiche l'adresse de la page. Laissez-la ouverte pendant l'utilisation ; fermez-la pour arrêter.",
+    "s4_h":"Configurer, puis récupérer les outils","s4_p":"Ouvrez la page, cliquez une fois sur <b>Set up Yuba</b>, puis sur <b>Get the free tools</b>. Le scanner de programmes (nmap) est la seule exception — il exige son installateur officiel, et la section Outils y renvoie sur nmap.org.",
+    "s5_h":"Lancer un contrôle","s5_p":"Tapez l'adresse d'une machine <b>que vous possédez ou êtes autorisé à tester</b>, approuvez le contrôle, exécutez-le, et lisez les résultats en langage clair.",
+    "code_bar":"ligne de commande — le même portail, sans raccourci",
+    "copy":"COPIER","copied":"COPIÉ ✓",
+    "ethics_l":"⚠ USAGE AUTORISÉ UNIQUEMENT",
+    "ethics_p":"Yuba sert à tester des systèmes <b>que vous possédez ou êtes explicitement autorisé à tester</b>. Scanner des systèmes sans autorisation est illégal dans la plupart des juridictions. Yuba est conçu pour qu'un scan sans les documents signés ne soit pas seulement déconseillé — il est <b>techniquement bloqué</b>. L'auteur décline toute responsabilité en cas de mauvaise utilisation.",
+    "foot_who":"Nommé d'après <b style=\"color:var(--ink)\">Juba</b>, roi de Numidie. Une plateforme de tests d'intrusion assistée par IA dont la première fonctionnalité est la retenue : périmètres signés, un approbateur humain, et un journal impossible à modifier discrètement.",
+    "foot_proj_aria":"Projet","foot_proj_h":"Projet",
+    "fl_gh":"Dépôt GitHub","fl_readme":"Guide rapide du README","fl_log":"Journal de construction",
+    "foot_page_aria":"Sur cette page","foot_page_h":"Sur cette page",
+    "fl_gate":"Le portail","fl_tools":"Outils et étapes","fl_start":"Commencer",
+    "legal_r":"Cibles autorisées uniquement · Usage éthique uniquement · Tourne à 100 % en local"
+  }
   };
+
+  I18N.ar = {
+    "__title":"Yuba — اختبار اختراق لا يمكن أن يعمل دون إذن",
+    "__desc":"Yuba — منصّة اختبار اختراق بمساعدة الذكاء الاصطناعي لا يمكن أن تعمل دون إذن موقّع. نطاقات موقّعة بـ Ed25519، ومُعتمِد بشري منفصل، وسجلّ تدقيق مقاوم للعبث. محلي 100%. أهداف مخوَّلة فقط.",
+    "skip":"تخطَّ إلى المحتوى",
+    "brand_aria":"Yuba — الرئيسية",
+    "nav_aria":"الأقسام",
+    "nav_gate":"البوّابة","nav_tools":"الأدوات","nav_runs":"أين يعمل","nav_start":"ابدأ",
+    "hero_eyebrow":"اختبار اختراق بمساعدة الذكاء الاصطناعي",
+    "hero_h1":"منصّة اختبار اختراق <span class=\"hl\">لا يمكن أن تعمل</span> دون إذن موقّع.",
+    "hero_lede":"تخطّط Yuba لفحوصات أمنية وتنفّذها على أنظمة تملكها — لكن الإجراءات هنا ليست مجرد سياسة، بل <b>تشفير</b>. لا نطاق موقّعًا، لا مهمة. لا مُعتمِد بشري، لا تشغيل. وكل إجراء يُسجَّل في سجلّ تدقيق لا يمكن تعديله بهدوء.",
+    "cta_github":"عرض على GitHub","cta_quick":"قراءة دليل البدء السريع",
+    "chip1":"براهين البوّابة&nbsp;<b>27 / 27</b>&nbsp;ناجحة",
+    "chip2":"<b>محلي 100%</b>&nbsp;— لا شيء يغادر جهازك",
+    "chip3":"سجلّ التدقيق&nbsp;<b>مقاوم للعبث</b>",
+    "console_aria":"جلسة طرفية تُظهر مهمة Yuba تجريبية: نطاق موقّع، ومهمة منشأة ومتروكة قيد الانتظار، واعتماد المُعتمِد، وتشغيل محكوم بالبوّابة مع عمل nuclei وffuf، وسلسلة تدقيق تم التحقق من سلامتها.",
+    "console_title":"yuba — مهمة تجريبية",
+    "console_badge":"مثال",
+    "cl2":"<span class=\"c-ok\">✓ تم التوقيع</span> <span class=\"c-dim\">— Ed25519 · التوقيع صالح</span>",
+    "cl4":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">تم إنشاء المهمة ·</span> PENDING_APPROVAL <span class=\"c-dim\">· لم يُشغَّل شيء بعد</span>",
+    "cl6":"<span class=\"c-ok\">✓ تم الاعتماد</span> <span class=\"c-dim\">— مفتاح اعتماد منفصل</span>",
+    "cl8":"<span class=\"c-ok\">✓ أُعيد التحقق من البوّابة</span> <span class=\"c-dim\">— التوقيع · الاعتماد · كل هدف داخل النطاق</span>",
+    "cl9":"<span class=\"c-arrow\">→</span> <span class=\"c-dim\">nuclei</span> يعمل <span class=\"c-dim\">· ffuf</span> يعمل <span class=\"c-dim\">· nmap</span> <span class=\"c-bad\">غير مثبّت — يُبلَّغ عنه ولا يُختلق</span>",
+    "cl11":"<span class=\"c-ok\">✓ سلسلة التدقيق سليمة</span> <span class=\"c-dim\">— 9 إدخالات · مرتبطة بالتجزئة</span>",
+    "cf_target_l":"الهدف","cf_target":"127.0.0.1 — جهاز اختبار تملكه",
+    "cf_find_l":"النتائج","cf_find":"تمامًا كما تبلّغها الأدوات — دون اختلاق",
+    "gate_tag":"البوّابة",
+    "gate_h2":"أربعة أقفال. كل تشغيل يفتحها جميعًا.",
+    "gate_p":"معظم الماسحات تطلب منك أن تكون حذرًا. أما Yuba فيجعل الإهمال مستحيل التنفيذ: يعيد المشغِّل التحقق من كل شيء، في كل مرة، قبل أن تبدأ أي أداة. اختر خطوة لترى ما يتحقق منه.",
+    "gate_aria":"كيف تعمل بوّابة Yuba",
+    "gs1_h":"وقّع النطاق","gs1_p":"الأهداف والمراحل المسموحة، موقّعة بمفتاح النطاق.",
+    "gs2_h":"أنشئ المهمة","gs2_p":"تُبنى فقط من نطاق موقّع صالح. تنتظر. ولا شيء يعمل.",
+    "gs3_h":"يعتمدها إنسان","gs3_p":"مفتاح ثانٍ منفصل يوقّع الاعتماد. ليس مفتاح النطاق. بل شخص.",
+    "gs4_h":"التشغيل — مع إعادة التحقق","gs4_p":"يُعاد فحص التوقيع والاعتماد وكل هدف وقت التشغيل.",
+    "card1_ic":"Ed25519 · سياسة النطاق","card1_h":"إذن يمكن التحقق منه، لا قراءته فقط",
+    "card1_p":"النطاق تصريح موقّع بما يجوز اختباره. يتحقق Yuba من التوقيع تشفيريًا — <b>فالنطاق المعدَّل أو غير الموقّع يُرفض</b>، في كل مرة، بواسطة الآلة نفسها.",
+    "card2_ic":"مفتاحان · دوران","card2_h":"المُعتمِد مفتاح مختلف",
+    "card2_p":"من يوقّع النطاق لا يستطيع اعتماد المهمة. فالاعتماد يتطلب <b>مفتاح اعتماد منفصلًا</b> — وهو فصل المهام نفسه الذي تستخدمه البنوك، يفرضه المشغِّل لا الثقة.",
+    "card3_ic":"مرتبط بالتجزئة · إلحاقي فقط","card3_h":"سجلّ تدقيق يُظهر العبث",
+    "card3_p":"كل خطوة — التوقيع والإنشاء والاعتماد وكل تشغيل أداة — تُلحق بـ<b>سجلّ مرتبط بالتجزئة</b>. غيّر إدخالًا قديمًا أو احذفه وستنكسر السلسلة بطريقة يمكن لأي شخص التحقق منها.",
+    "card4_ic":"الوكلاء · اقتراح فقط","card4_h":"ذكاء اصطناعي ينصح ولا ينفّذ أبدًا",
+    "card4_p":"يقرأ ستة وكلاء النتائج ويكتبون اقتراحات لما يجب فحصه بعد ذلك. وليس لديهم <b>أي مسار للتنفيذ</b> — فالإنسان ما زال ينشئ أي مهمة متابعة ويعتمدها عبر البوّابة نفسها.",
+    "tools_tag":"خط الأدوات","tools_h2":"أدوات مجرّبة، خلف البوّابة.",
+    "tools_p":"يقود Yuba محرّكات مفتوحة المصدر قياسية — نفسها التي يستخدمها المحترفون — ويوحّد كل ما تجده في نتائج مصنّفة حسب الخطورة يستطيع غير المختص قراءتها. والأداة المفقودة يُبلَّغ عنها بصدق بأنها غير متاحة. لا تُتخطّى بصمت أبدًا، ولا تُختلق نتائجها أبدًا.",
+    "t1_stage":"الاستطلاع","t1_small":"معرفة ما يعمل","t1_desc":"— يرسم خريطة المنافذ والخدمات المفتوحة على الهدف.","t1_tag":"المرحلة · recon",
+    "t2_stage":"الثغرات","t2_small":"نقاط ضعف معروفة","t2_desc":"— فحوصات قائمة على القوالب للثغرات وسوء الإعداد المعروف.","t2_tag":"المرحلة · vuln",
+    "t3_stage":"الويب","t3_small":"فحوصات المواقع","t3a_desc":"— ماسح خوادم الويب.","t3b_desc":"— يعثر على الصفحات والأدلة المخفية.","t3_tag":"المرحلة · web",
+    "t4_stage":"استغلال SQL","t4_small":"اختبار اختراق قاعدة البيانات","t4_desc":"— اختبار حقن SQL، فقط عندما يسمّي النطاق الموقّع هذه المرحلة بالاسم.","t4_tag":"مقفل · مرحلة خاصة",
+    "tools_note":"السماح بمرحلة <span class=\"mono\" style=\"color:var(--ink)\">web</span> أو <span class=\"mono\" style=\"color:var(--ink)\">vuln</span> لا يفتح sqlmap. يبقى اختبار قاعدة البيانات خلف مرحلته الخاصة — <span class=\"mono\" style=\"color:var(--ink)\">exploit-sql</span> — وفي صفحة الويب هو خيار منفصل موسوم بوضوح يبقى مطفأً حتى تشغّله.",
+    "runs_tag":"أين يعمل","runs_h2":"مكتبك هو غرفة التحكم.",
+    "runs_p":"لا حساب سحابي، لا خادم للإيجار، لا بيانات تُرسل إلى أي مكان. يعمل Yuba على حاسوب Windows عادي، مع عامل Kali Linux اختياري لمجموعة أدوات Linux الكاملة.",
+    "run1_ic":"Windows · التحكم","run1_h":"انقر نقرًا مزدوجًا. فتُفتح صفحة ويب.",
+    "run1_p":"شغّل Yuba بـ<b>Yuba.bat</b> فيقدّم صفحة بلغة بسيطة على جهازك — لا يراها إلا حاسوبك.",
+    "run1_l1":"<b>إعداد بنقرة واحدة</b> ينشئ مفاتيح الأمان على حاسوبك.",
+    "run1_l2":"<b>«احصل على الأدوات المجانية»</b> ينزّل المحرّكات المحمولة من مواطنها الرسمية. وتنزيلها لا يشغّلها أبدًا.",
+    "run1_l3":"<b>كلمات بسيطة في كل مكان</b> — ابدأ فحصًا، اعتمده، شغّله، واقرأ النتائج مكتوبة جملًا مع مستوى خطورة.",
+    "run2_ic":"Kali Linux · العامل","run2_h":"الخيار الاحترافي، البوّابة نفسها.",
+    "run2_p":"وجّه Yuba إلى جهاز Kali Linux فتعمل الأدوات هناك عبر SSH — للمحرّكات الأصلية في Linux.",
+    "run2_l1":"<b>تُعاد مراجعة البوّابة في جهة Kali</b> قبل تنفيذ أي شيء — فالموزّع لا يثق بشيء.",
+    "run2_l2":"<b>تحقق صارم من مفتاح المضيف</b> مقابل ملف known-hosts تتحكم فيه.",
+    "run2_l3":"<b>لا إعداد، لا اتصال</b> — غير مهيّأ، يفشل بنظافة ولا يحاول شيئًا.",
+    "local_l":"محلي 100%",
+    "local_p":"المفاتيح والنطاقات والمهام والنتائج وسجلّ التدقيق <b>تعيش على جهازك</b>. ووكلاء الذكاء الاصطناعي قائمون على القواعد ويعملون دون اتصال. لا يُرفع أي شيء عن أهدافك إلى أي مكان.",
+    "proof_tag":"براهين لا وعود","proof_h2":"مختبَر وكأن الأمر مهم — لأنه مهم.",
+    "proof_p":"بوّابة أمان لا تعمل إلا في العرض التجريبي أسوأ من عدم وجودها. يُشحن Yuba مع مجموعة براهين تهاجم بوّابته نفسها.",
+    "st1_h":"براهين البوّابة ناجحة",
+    "st1_p":"نطاق غير موقّع — مرفوض. نطاق معدَّل — مرفوض. مهمة غير معتمدة — مرفوضة. هدف خارج النطاق الموقّع — مرفوض، حتى مع الاعتماد. سجلّ تدقيق معبوث به — مكتشَف.",
+    "st2_big":"2<em> مفتاحان</em>","st2_h":"مفتاحان، دوران",
+    "st2_p":"يستخدم توقيع النطاق واعتماد المهمة مفتاحي Ed25519 منفصلين. ولا يستطيع أيٌّ منهما وحده أن يأخذ مهمة من الفكرة إلى التنفيذ.",
+    "st3_h":"نتائج مختلقة",
+    "st3_p":"حين تغيب أداة، يبلّغ Yuba عنها بأنها غير متاحة؛ وحين لا يجد الفحص شيئًا، يبلّغ صفرًا. لا حشو، لا نتائج مختلقة — أبدًا.",
+    "start_tag":"ابدأ","start_h2":"يعمل في خمس خطوات. لا حاجة إلى Linux.",
+    "start_p":"بدء Windows السريع من README. وسير الأوامر أسفله يستخدم البوّابة نفسها — والنسخة الكاملة في المستودع.",
+    "s1_h":"ثبّت Python","s1_p":"مجانًا من python.org. في شاشة المثبّت، ضع علامة على <b>«Add python.exe to PATH»</b>.",
+    "s2_h":"نزّل Yuba","s2_p":"على GitHub: <b>Code → Download ZIP</b>، وفكّ ضغطه أينما شئت — مجلد المستندات مناسب.",
+    "s3_h":"انقر Yuba.bat نقرًا مزدوجًا","s3_p":"تُفتح نافذة صغيرة وتطبع عنوان الصفحة. اتركها مفتوحة أثناء استخدام Yuba؛ أغلقها للإيقاف.",
+    "s4_h":"أعدّ، ثم احصل على الأدوات","s4_p":"افتح الصفحة، انقر <b>Set up Yuba</b> مرة واحدة، ثم <b>Get the free tools</b>. ماسح البرامج (nmap) هو الاستثناء الوحيد — يحتاج مثبّته الرسمي، وقسم الأدوات يربط إليه على nmap.org.",
+    "s5_h":"ابدأ فحصًا","s5_p":"اكتب عنوان جهاز <b>تملكه أو مخوَّل باختباره</b>، اعتمد الفحص، شغّله، واقرأ النتائج بلغة بسيطة.",
+    "code_bar":"سطر الأوامر — البوّابة نفسها، بلا اختصارات",
+    "copy":"نسخ","copied":"تم النسخ ✓",
+    "ethics_l":"⚠ للاستخدام المخوَّل فقط",
+    "ethics_p":"وُجد Yuba لاختبار أنظمة <b>تملكها أو مخوَّل صراحةً باختبارها</b>. ففحص الأنظمة دون تخويل غير قانوني في معظم الولايات القضائية. وبُني Yuba بحيث لا يكون تشغيل فحص دون الأوراق الموقّعة مجرد أمر منهيّ عنه — بل <b>محظور تقنيًا</b>. ولا يتحمّل المؤلف أي مسؤولية عن سوء الاستخدام.",
+    "foot_who":"سُمّي تيمّنًا بـ<b style=\"color:var(--ink)\">يوبا (Juba)</b>، ملك نوميديا. منصّة اختبار اختراق بمساعدة الذكاء الاصطناعي أولى ميزاتها ضبط النفس: نطاقات موقّعة، ومُعتمِد بشري، وسجلّ لا يمكن تعديله بهدوء.",
+    "foot_proj_aria":"المشروع","foot_proj_h":"المشروع",
+    "fl_gh":"مستودع GitHub","fl_readme":"دليل البدء السريع في README","fl_log":"سجلّ البناء",
+    "foot_page_aria":"في هذه الصفحة","foot_page_h":"في هذه الصفحة",
+    "fl_gate":"البوّابة","fl_tools":"الأدوات والمراحل","fl_start":"ابدأ",
+    "legal_r":"أهداف مخوَّلة فقط · استخدام أخلاقي فقط · يعمل محليًا 100%"
+  };
+
+  /* Gate step details, per language */
+  var DETAILS = {
+    en: {
+      "1": { tag:"Step 1 — Sign the scope",
+        html:"A scope is a small file that names <b>exactly which addresses may be tested</b> and <b>which kinds of checks are allowed</b>. It only counts once it carries an <b>Ed25519 signature</b> from the scope signer's key. Edit one byte afterwards and the signature fails — a mission built on it is refused." },
+      "2": { tag:"Step 2 — Create the mission",
+        html:"A mission can only be created from a scope whose signature verifies. It is born in the state <b>PENDING_APPROVAL</b> — creating a check <b>runs nothing</b>. It sits there, visible and recorded in the audit log, until a human decides." },
+      "3": { tag:"Step 3 — A human approves",
+        html:"Approval is a signature from a <b>second, separate key</b> — the approver key, held apart from the scope signer. One person with one key cannot take a mission from idea to execution. <b>No approval, no run</b> — the runner will refuse it outright." },
+      "4": { tag:"Step 4 — Run, re-verified",
+        html:"At run time the runner checks <b>everything again</b>: the scope signature, the approval, and that <b>every target sits inside the signed scope</b>. The dispatcher — local, or on Kali over SSH — re-checks the same gate before any tool starts. All-or-nothing: one bad check, nothing runs." }
+    },
+    fr: {
+      "1": { tag:"Étape 1 — Signer le périmètre",
+        html:"Un périmètre est un petit fichier qui nomme <b>exactement les adresses qui peuvent être testées</b> et <b>les types de contrôles autorisés</b>. Il ne compte que lorsqu'il porte une <b>signature Ed25519</b> de la clé du signataire. Modifiez un seul octet ensuite et la signature échoue — une mission construite dessus est refusée." },
+      "2": { tag:"Étape 2 — Créer la mission",
+        html:"Une mission ne peut être créée qu'à partir d'un périmètre dont la signature est valide. Elle naît dans l'état <b>PENDING_APPROVAL</b> — créer un contrôle <b>n'exécute rien</b>. Elle reste là, visible et consignée dans le journal d'audit, jusqu'à ce qu'un humain décide." },
+      "3": { tag:"Étape 3 — Un humain approuve",
+        html:"L'approbation est une signature d'une <b>deuxième clé, distincte</b> — la clé d'approbation, conservée à part de celle du signataire. Une seule personne avec une seule clé ne peut pas mener une mission de l'idée à l'exécution. <b>Pas d'approbation, pas d'exécution</b> — le moteur la refuse net." },
+      "4": { tag:"Étape 4 — Exécution, revérifiée",
+        html:"Au moment de l'exécution, le moteur revérifie <b>tout</b> : la signature du périmètre, l'approbation, et que <b>chaque cible se trouve dans le périmètre signé</b>. Le répartiteur — local, ou sur Kali via SSH — revérifie le même portail avant le démarrage de tout outil. Tout ou rien : un seul contrôle en échec, rien ne s'exécute." }
+    },
+    ar: {
+      "1": { tag:"الخطوة 1 — توقيع النطاق",
+        html:"النطاق ملف صغير يسمّي <b>بالضبط العناوين التي يجوز اختبارها</b> و<b>أنواع الفحوصات المسموحة</b>. ولا يُحتسب إلا إذا حمل <b>توقيع Ed25519</b> من مفتاح موقّع النطاق. عدّل بايتًا واحدًا بعدها وسيفشل التوقيع — وتُرفض أي مهمة تُبنى عليه." },
+      "2": { tag:"الخطوة 2 — إنشاء المهمة",
+        html:"لا يمكن إنشاء مهمة إلا من نطاق يتحقق توقيعه. وتولد في حالة <b>PENDING_APPROVAL</b> — فإنشاء الفحص <b>لا يشغّل شيئًا</b>. تبقى هناك، ظاهرة ومسجّلة في سجلّ التدقيق، حتى يقرّر إنسان." },
+      "3": { tag:"الخطوة 3 — اعتماد إنسان",
+        html:"الاعتماد توقيع من <b>مفتاح ثانٍ منفصل</b> — مفتاح الاعتماد، محفوظ بعيدًا عن موقّع النطاق. فلا يستطيع شخص واحد بمفتاح واحد أن يأخذ مهمة من الفكرة إلى التنفيذ. <b>لا اعتماد، لا تشغيل</b> — سيرفضها المشغِّل رفضًا قاطعًا." },
+      "4": { tag:"الخطوة 4 — التشغيل مع إعادة التحقق",
+        html:"وقت التشغيل يفحص المشغِّل <b>كل شيء من جديد</b>: توقيع النطاق، والاعتماد، وأن <b>كل هدف داخل النطاق الموقّع</b>. والموزّع — محليًا أو على Kali عبر SSH — يعيد فحص البوّابة نفسها قبل بدء أي أداة. الكل أو لا شيء: فشل فحص واحد، فلا يعمل شيء." }
+    }
+  };
+
+  var curLang = "en";
+  var curStep = "1";
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".step"));
   var panel = document.getElementById("gate-panel");
   var gdTag = document.getElementById("gd-tag");
   var gdText = document.getElementById("gd-text");
+  var copyBtn = document.getElementById("copyBtn");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function select(tab){
-    tabs.forEach(function(t){ t.setAttribute("aria-selected", t===tab ? "true" : "false"); });
-    var d = details[tab.getAttribute("data-step")];
+
+  function renderDetail(animate){
+    var d = (DETAILS[curLang] || DETAILS.en)[curStep];
     if(!d) return;
-    if(reduce){ gdTag.textContent = d.tag; gdText.innerHTML = d.html; return; }
+    if(!animate || reduce){ gdTag.textContent = d.tag; gdText.innerHTML = d.html; return; }
     panel.classList.add("swap");
     window.setTimeout(function(){
       gdTag.textContent = d.tag; gdText.innerHTML = d.html;
       panel.classList.remove("swap");
     }, 180);
   }
+
+  function select(tab){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t===tab ? "true" : "false"); });
+    curStep = tab.getAttribute("data-step");
+    renderDetail(true);
+  }
   tabs.forEach(function(tab, i){
     tab.addEventListener("click", function(){ select(tab); });
     tab.addEventListener("keydown", function(ev){
+      var rtl = document.documentElement.dir === "rtl";
       var j = null;
-      if(ev.key === "ArrowRight") j = (i+1) % tabs.length;
-      if(ev.key === "ArrowLeft") j = (i-1+tabs.length) % tabs.length;
+      if(ev.key === "ArrowRight") j = rtl ? (i-1+tabs.length) % tabs.length : (i+1) % tabs.length;
+      if(ev.key === "ArrowLeft") j = rtl ? (i+1) % tabs.length : (i-1+tabs.length) % tabs.length;
       if(j !== null){ ev.preventDefault(); tabs[j].focus(); select(tabs[j]); }
     });
   });
 
+  function setLang(l){
+    if(!I18N[l]) l = "en";
+    curLang = l;
+    var d = I18N[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
+    document.title = d["__title"];
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", d["__desc"]);
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(d[k] != null) el.innerHTML = d[k];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-aria");
+      if(d[k] != null) el.setAttribute("aria-label", d[k]);
+    });
+    document.querySelectorAll(".langsw button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
+    });
+    if(copyBtn) copyBtn.textContent = d["copy"];
+    renderDetail(false);
+    try{ localStorage.setItem("yuba-lang", l); }catch(e){}
+  }
+  document.querySelectorAll(".langsw button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+
   /* Copy the CLI block */
-  var copyBtn = document.getElementById("copyBtn");
   var code = document.getElementById("cliCode");
   if(copyBtn && code && navigator.clipboard){
     copyBtn.addEventListener("click", function(){
       navigator.clipboard.writeText(code.innerText).then(function(){
-        var old = copyBtn.textContent;
-        copyBtn.textContent = "COPIED ✓";
-        window.setTimeout(function(){ copyBtn.textContent = old; }, 1600);
+        copyBtn.textContent = I18N[curLang]["copied"];
+        window.setTimeout(function(){ copyBtn.textContent = I18N[curLang]["copy"]; }, 1600);
       });
     });
   } else if(copyBtn){ copyBtn.style.display = "none"; }
+
+  /* Initial language: saved choice, else English */
+  var saved = null;
+  try{ saved = localStorage.getItem("yuba-lang"); }catch(e){}
+  if(saved && saved !== "en") setLang(saved);
 })();
 </script>
 </body>

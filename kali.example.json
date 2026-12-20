@@ -1,0 +1,1 @@
+{"host":"192.168.56.101","key_path":"~/.ssh/aegis_kali","known_hosts":"~/workspace/aegis-pentest/kali_known_hosts","port":22,"remote_wordlist":"/usr/share/wordlists/dirb/common.txt","user":"kali"}

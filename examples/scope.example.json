@@ -1,1 +1,15 @@
-{"client":"Example Lab (placeholder — replace with the authorized client)","expires":"2027-12-31","notes":"Localhost-only example scope for Phase 1 testing. Sign with: python -m aegis.cli scope-sign examples/scope.example.json","scope_id":"example-lab-2026","stages":["recon"],"targets":["127.0.0.1","127.0.0.0/8"]}
+{
+  "_signature": "DMOXX0TWoGnWuAm9goM+EZQn/2FNm13QHop+3CPEkr0C694r9J72haYurfh5x0gc2nMvwD0Tbkp5vrGj+mmUAg==",
+  "_signed_by": "5e4e471879bd2319",
+  "client": "Example Lab (placeholder \u2014 replace with the authorized client)",
+  "expires": "2027-12-31",
+  "notes": "Localhost-only example scope for Phase 1 testing. Sign with: python -m yuba.cli scope-sign examples/scope.example.json",
+  "scope_id": "example-lab-2026",
+  "stages": [
+    "recon"
+  ],
+  "targets": [
+    "127.0.0.1",
+    "127.0.0.0/8"
+  ]
+}

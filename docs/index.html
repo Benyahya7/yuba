@@ -171,6 +171,8 @@ h1 .hl{color:var(--gold-ink)}
    the right edge and clips the text. */
 .hero-grid>*,.gate>*,.cards>*,.pipe>*{min-width:0}
 .console,.codeblock{min-width:0;max-width:100%}
+.videowrap{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--bg-2);box-shadow:0 32px 64px -24px rgba(0,0,0,.65);min-width:0;max-width:100%}
+.videowrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 html{overflow-x:clip}
 .console-body{padding:20px 20px 22px;font-size:13px;line-height:1.85;overflow-x:auto}
 .console-body p{white-space:nowrap}
@@ -445,6 +447,19 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
     </div>
   </div>
 </div>
+
+<!-- ============ PROMO VIDEO ============ -->
+<section id="watch" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag" data-i18n="watch_tag">Watch</p>
+      <h2 data-i18n="watch_h">Yuba in 54 seconds</h2>
+    </div>
+    <div class="videowrap rv">
+      <video controls preload="metadata" playsinline poster="yuba-promo-poster.png" src="yuba-promo.mp4"></video>
+    </div>
+  </div>
+</section>
 
 <!-- ============ THE GATE ============ -->
 <section id="gate">
@@ -740,6 +755,8 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
     "cl11":"<span class=\"c-ok\">✓ audit chain intact</span> <span class=\"c-dim\">— 9 entries · hash-chained</span>",
     "cf_target_l":"Target","cf_target":"127.0.0.1 — a test machine you own",
     "cf_find_l":"Findings","cf_find":"reported exactly as the tools find them — nothing invented",
+    "watch_tag":"Watch",
+    "watch_h":"Yuba in 54 seconds",
     "gate_tag":"The gate",
     "gate_h2":"Four locks. Every run picks all four.",
     "gate_p":"Most scanners ask you to be careful. Yuba makes carelessness impossible to execute: the runner re-verifies everything, every time, before a single tool starts. Pick a step to see what it checks.",
@@ -828,6 +845,8 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
     "cl11":"<span class=\"c-ok\">✓ chaîne d'audit intacte</span> <span class=\"c-dim\">— 9 entrées · chaînées par hachage</span>",
     "cf_target_l":"Cible","cf_target":"127.0.0.1 — une machine de test qui vous appartient",
     "cf_find_l":"Résultats","cf_find":"exactement ce que les outils rapportent — rien d'inventé",
+    "watch_tag":"Regarder",
+    "watch_h":"Yuba en 54 secondes",
     "gate_tag":"Le portail",
     "gate_h2":"Quatre verrous. Chaque exécution les ouvre tous.",
     "gate_p":"La plupart des scanners vous demandent d'être prudent. Yuba rend l'imprudence impossible à exécuter : le moteur revérifie tout, à chaque fois, avant le démarrage du moindre outil. Choisissez une étape pour voir ce qu'elle contrôle.",
@@ -918,6 +937,8 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
     "cl11":"<span class=\"c-ok\">✓ سلسلة التدقيق سليمة</span> <span class=\"c-dim\">— 9 إدخالات · مرتبطة بالتجزئة</span>",
     "cf_target_l":"الهدف","cf_target":"127.0.0.1 — جهاز اختبار تملكه",
     "cf_find_l":"النتائج","cf_find":"تمامًا كما تبلّغها الأدوات — دون اختلاق",
+    "watch_tag":"شاهد",
+    "watch_h":"يوبا في 54 ثانية",
     "gate_tag":"البوّابة",
     "gate_h2":"أربعة أقفال. كل تشغيل يفتحها جميعًا.",
     "gate_p":"معظم الماسحات تطلب منك أن تكون حذرًا. أما Yuba فيجعل الإهمال مستحيل التنفيذ: يعيد المشغِّل التحقق من كل شيء، في كل مرة، قبل أن تبدأ أي أداة. اختر خطوة لترى ما يتحقق منه.",

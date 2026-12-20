@@ -276,6 +276,127 @@ plus:
   files can be pushed one-by-one with `create_or_update_file`
   (README first, verified, then the rest).
 
+## 2026-12-19 — Phase 3 build: the Yuba web page (approved by Soufiane 2026-12-19)
+
+Requirement in Soufiane's words: "Has to be easy to use for anybody."
+Also ordered this session: the product is renamed **Yuba** (after Juba,
+king of Numidia). The internal package name `aegis` and the folder name
+stay unchanged so no import breaks; the new name shows in the web page
+and the README title.
+
+### Step 1 — Web UI module ✅
+- `aegis/webui.py`: local web page over the EXISTING gated code paths —
+  nothing about the gate changed. Python standard library only
+  (`http.server`), binds **127.0.0.1 only** (default port 8765), no
+  external assets, no JavaScript, works offline.
+- Flow, all in plain words (no tool names, no "stage"/"CIDR" jargon):
+  home page lists checks with plain status words (Waiting for
+  approval / Approved / Running / Finished / Refused — a refusal is
+  recognised from the audit record, since the runner deliberately
+  leaves a refused mission's stored status untouched) and findings
+  counts as colour chips per severity.
+- "Start a new check" form: one address field; checkboxes "See what's
+  running" (recon), "Look for known weaknesses" (vuln), "Check the
+  website" (web: nikto+ffuf), and a separate red danger-zone checkbox
+  "Try to break into the database (advanced)" (exploit-sql/sqlmap),
+  OFF by default. Submitting builds a scope, signs it with the local
+  scope key, writes it to `scopes/` (new gitignored dir), and creates
+  the mission via `mission.create_mission` → PENDING_APPROVAL. The
+  page states plainly that nothing runs until approved.
+- Check page: big Approve button (`mission.approve_mission`, local
+  approver key), then a Run button (`runner.run_mission` — full gate
+  re-check unchanged; a refusal is shown in plain words, not as a
+  crash). After a run, the suggest-only agents record their ideas
+  automatically (they cannot execute; same Phase 2 path).
+- Findings are shown as plain-English sentences via `plain_finding()`
+  (tool+title+severity → e.g. "An outdated program is running on the
+  website — medium risk"), with the original evidence kept as a small
+  detail line. Suggestions appear as "Ideas for what to check next"
+  with the note that they never run by themselves. Links to the
+  mission report and the dashboard are served by the UI itself.
+- Keys: if `keys/` is missing a keypair, the home page offers a
+  one-click "Set up Yuba" button (`keys.generate_keypair`). Private
+  keys are never rendered on any page.
+- The work lives in framework-free handler functions
+  (`handle_new_check`, `handle_approve`, `handle_run`, `handle_ideas`,
+  `handle_setup`) so tests can drive the exact code the buttons call.
+
+### Step 2 — CLI `serve` command ✅
+- `aegis/cli.py`: new `serve [--port 8765]` subcommand (also runnable
+  as `python -m aegis.webui`). All previous commands untouched.
+- `.gitignore`: added `scopes/`.
+
+### Step 3 — Rename to Yuba ✅
+- README title is now "Yuba — AI-assisted penetration-testing
+  platform (Phase 3)", with a note that it was formerly "Aegis by
+  Benyahya" and that the Python package keeps the name `aegis`.
+- The web page brands itself "Yuba" throughout. The static report and
+  dashboard generators keep their existing wording (test (m) asserts
+  the dashboard's current title string; changing it is cosmetic and
+  can ride along with a future report/dashboard refresh).
+- README also gained a "The easy way — the Yuba web page" section and
+  a Phase 3 status section; the layout table lists `aegis/webui.py`
+  and `scopes/`.
+
+### Step 4 — Tests ✅ (23/23 passed, exit code 0)
+Run: `.venv/bin/python tests/run_tests.py` — all 19 previous proofs
+still pass, plus:
+- (q) UI server binds 127.0.0.1 and serves the home page —
+  `GET / -> HTTP 200`, page shows "Yuba" and the new-check button ✅
+- (r) creating a check through the UI handler leaves the mission
+  PENDING_APPROVAL with `results=[]` and an audit log containing ONLY
+  `mission.created` — nothing ran; the check page shows "Waiting for
+  approval" and the Approve button ✅
+- (s) approve via the UI handler → APPROVED; run via the UI handler →
+  DONE through the real runner (nmap missing on this VM, so the result
+  is honestly `tool_unavailable`), no refusal ✅
+- (t) danger-zone checkbox: OFF ⇒ signed scope stages are exactly
+  `["web"]` (no `exploit-sql` in mission or scope); ON ⇒
+  `["web", "exploit-sql"]` in both, and the scope signature verifies ✅
+
+HTTP smoke test (real `aegis serve` on port 8791, curl): POST /new →
+303 to the check page showing "Waiting for approval" → POST approve →
+"Approved. Nothing has run yet" + Run button → POST run → "Finished",
+the honest plain-words line "could not run — the tool it needs is not
+installed…", and the "Ideas for what to check next" section → report
+and dashboard both served with HTTP 200. Server stopped afterwards.
+
+No external target was touched at any point; every UI test target is
+127.0.0.1, and no tool binary exists on this VM to execute.
+
+## Left after Phase 3
+- Same as after Phase 2 (real Kali VM live run, LLM-backed agents,
+  live parser validation) — the web page will drive all of it through
+  the dispatcher the day a Kali VM exists; no UI change needed.
+- Optional cosmetic follow-up: rebrand the static report/dashboard
+  generators to "Yuba" and update test (m)'s asserted string.
+
+### Step 5 — Phase 3 published to GitHub ✅ (2026-12-19)
+- Repo was renamed by Soufiane's order: https://github.com/Benyahya7/yuba
+  (public, owner Benyahya7; the old aegis-by-benyahya URL redirects).
+- Pushed via GitHub connector `create_or_update_file`, one file at a time,
+  commit message "Yuba — Phase 3: easy web UI": `aegis/webui.py` (NEW),
+  `aegis/cli.py`, `tests/run_tests.py`, `README.md`, `BUILD_LOG.md`,
+  `.gitignore` — 6/6 verified present by reading the repo tree back
+  (webui.py exists; README title reads "Yuba").
+- Nothing from `keys/`, `missions/`, `reports/`, `scopes/`, `.venv/`, or
+  `kali.json` was pushed.
+
+### Step 4 — Published to GitHub ✅ (2026-12-19)
+- Repo: https://github.com/Benyahya7/aegis-by-benyahya (public, owner Benyahya7)
+- Pushed via GitHub connector `create_or_update_file`, one file at a time,
+  commit message "Aegis by Benyahya — Phase 1+2 (initial publish)".
+  README.md pushed first and read back (SHA verified) before the rest.
+- **27/27 files verified present** by reading the repo tree back:
+  `.gitignore`, `BUILD_LOG.md`, `README.md`, `requirements.txt`,
+  `kali.example.json`, `aegis/*.py` (13 modules), `examples/*` (3),
+  `tests/run_tests.py`, `tests/fixtures/*` (5).
+- Nothing from `keys/`, `missions/`, `reports/`, `.venv/`, or `kali.json`
+  was pushed. One transient: the `aegis/__init__.py` write call timed out
+  client-side after 300s, but the file was confirmed present on read-back.
+- Note: this publish entry itself was appended locally after the push, so
+  the GitHub copy of BUILD_LOG.md ends at Step 3.
+
 ## Left after Phase 2
 - Wire the Kali VM: implement KaliDispatcher.dispatch over SSH (config
   placeholders are in place), run the heavy toolset there. — DONE above
@@ -287,3 +408,27 @@ plus:
 - Live scan of Soufiane's own machines (laptop/workstation) under a
   signed scope, when he asks.
 - Mission graph / severity triage UI beyond the static dashboard.
+
+## 2026-12-19 — Phase 4 build: Windows mode (approved by Soufiane 2026-12-19)
+
+Goal in Soufiane's words: a normal Windows user installs Yuba and
+clicks — no Linux, no Kali required. The Kali dispatcher stays as the
+pro option. No gate is touched: everything still goes through signed
+scope + approver + runner/dispatcher re-checks. Python standard
+library only.
+
+### Step 1 — Cross-platform tool layer ✅
+- `aegis/tools.py`: new resolution layer. `tool_candidates(tool,
+  platform)` is a pure function returning ordered argv prefixes;
+  `resolve_tool(tool)` returns the first launchable prefix or None.
+  Lookup order: the project-local `tools/` folder (new, gitignored —
+  where the tool-setup downloads land) first, then the system PATH.
+- Windows candidates: `nmap.exe` / `nuclei.exe` / `ffuf.exe`; sqlmap
+  (a Python project) → `sqlmap` command, `python -m sqlmap`,
+  `python tools/sqlmap/sqlmap.py`, `python tools/sqlmap.py`; nikto
+  (a Perl script) → `nikto.pl` / `nikto`, and `perl nikto.pl` when
+  Perl is installed. Linux/macOS keeps the plain command names plus
+  the same sqlmap Python fallbacks. Linux behaviour otherwise
+  identical — every wrapper now builds its argv as
+  `resolve_tool(...) + args` instead of a hard-coded name.
+- `.gitignore`: added `tools/`.

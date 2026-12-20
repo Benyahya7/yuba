@@ -62,8 +62,16 @@ header{
   background:rgba(217,164,65,.07);
 }
 .mark svg{width:21px;height:21px;display:block}
-.brand b{font-size:17px;letter-spacing:.14em;font-weight:700}
-.brand span{display:block;font-size:11px;letter-spacing:.08em;color:var(--dim);font-family:var(--mono);margin-top:1px}
+.brand .bname{font-size:17px;letter-spacing:.14em;font-weight:700;white-space:nowrap}
+.brand .by{font-size:11px;letter-spacing:.06em;color:var(--dim);font-family:var(--mono);white-space:nowrap}
+@media (max-width:480px){
+  .nav{gap:16px}
+  .brand{gap:8px}
+  .brand .bname{font-size:15px}
+  .brand .by{font-size:10px}
+  .mark{width:28px;height:28px;flex-basis:28px}
+  .langsw button{padding:6px 9px;font-size:12px}
+}
 .nav nav{margin-inline-start:auto;display:flex;gap:28px;align-items:center}
 .nav nav a{
   color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;
@@ -388,7 +396,7 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
   <div class="wrap nav">
     <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="Yuba — home">
       <span class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#d9a441" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 4 41 9.5V22c0 10.2-6.9 17.8-17 21.5C13.9 39.8 7 32.2 7 22V9.5Z" stroke-width="2.6"/><path d="M24 14v18M24 20l-6.5-5M24 20l6.5-5M24 32l-6 4.5M24 32l6 4.5" stroke-width="2.8"/></svg></span>
-      <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
+      <span class="bname">YUBA</span><span class="by">by Benyahya</span>
     </a>
     <nav data-i18n-aria="nav_aria" aria-label="Sections">
       <a href="#gate" data-i18n="nav_gate">The gate</a>
@@ -688,7 +696,7 @@ html[lang="ar"] .console,html[lang="ar"] .codeblock{font-family:var(--mono)}
       <div class="who">
         <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="Yuba — back to top">
           <span class="mark"><svg viewBox="0 0 48 48" fill="none" stroke="#d9a441" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 4 41 9.5V22c0 10.2-6.9 17.8-17 21.5C13.9 39.8 7 32.2 7 22V9.5Z" stroke-width="2.6"/><path d="M24 14v18M24 20l-6.5-5M24 20l6.5-5M24 32l-6 4.5M24 32l6 4.5" stroke-width="2.8"/></svg></span>
-          <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
+          <span class="bname">YUBA</span><span class="by">by Benyahya</span>
         </a>
         <p data-i18n="foot_who">Named after <b style="color:var(--ink)">Juba</b>, king of Numidia. An AI-assisted penetration-testing platform whose first feature is restraint: signed scopes, a human approver, and a log that cannot be quietly edited.</p>
       </div>

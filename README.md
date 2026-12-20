@@ -1,6 +1,9 @@
-# Aegis by Benyahya — AI-assisted penetration-testing platform (Phase 2 + Kali transport)
+# Yuba — AI-assisted penetration-testing platform (Phase 3)
 
-> Working name. A defensive, **authorized-testing-only** platform.
+> **Yuba** (named after Juba, king of Numidia; formerly "Aegis by
+> Benyahya"). A defensive, **authorized-testing-only** platform.
+> The Python package is still called `aegis` — only the product name
+> changed.
 
 ## ⚠️ Authorized use only
 
@@ -63,7 +66,9 @@ allows `web`/`vuln` does **not** unlock it. The signed scope must list
 | `aegis/agents.py` | Six suggest-only agents (rule-based, offline; no execute path) |
 | `aegis/report.py` | JSON + HTML report generation (incl. findings) |
 | `aegis/dashboard.py` | Static dashboard over all missions (`reports/dashboard.html`) |
-| `aegis/cli.py` | Command-line interface |
+| `aegis/webui.py` | **Yuba web page** (Phase 3): local, plain-language UI over the same gated paths |
+| `aegis/cli.py` | Command-line interface (incl. `serve` for the web page) |
+| `scopes/` | Scopes signed from the web page (gitignored) |
 | `keys/` | Private keys (gitignored, never logged, never committed) |
 | `tests/run_tests.py` | Gate proofs (unsigned scope, tamper, unapproved, out-of-scope) |
 
@@ -84,6 +89,32 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tests/run_tests.py                  # run the gate proofs
 ```
 
+## The easy way — the Yuba web page (Phase 3)
+
+For anybody, no commands needed after starting it once:
+
+```bash
+.venv/bin/python -m aegis.cli serve     # or: python -m aegis.webui
+```
+
+Then open **http://127.0.0.1:8765** in a browser (only this computer
+can see it). From there everything is plain words:
+
+1. If it's your first time, click **Set up Yuba** — one click creates
+   the safety keys on this computer.
+2. Click **Start a new check**, type the address of a computer or
+   website you own or have permission to check, and tick what to look
+   at. (The strong database test is a separate, clearly marked option
+   that stays off unless you switch it on.) Creating a check runs
+   nothing.
+3. On the check's page, click **Approve this check**, then **Run the
+   check**. Before anything runs, the signed permission and the
+   approval are verified all over again — the web page uses the exact
+   same gate as the command line.
+4. Read the findings in plain English, plus ideas for what to check
+   next (ideas only — they never run by themselves), and open the full
+   report if you want the details.
+
 ## Phase 2 status
 
 Built: nuclei/ffuf/nikto/sqlmap wrappers (sqlmap behind its own
@@ -100,6 +131,20 @@ exercise their honest `tool_unavailable` path and the output parsers are
 fixture-tested (`tests/fixtures/`). The SSH transport is unit-tested via
 its pure command-builder functions — no real Kali VM exists yet, so no
 live SSH connection has been made.
+
+## Phase 3 status
+
+Built: the **Yuba web page** (`aegis/webui.py`, `aegis serve`) — a
+local, standard-library-only web UI on 127.0.0.1:8765 that makes the
+whole flow usable by anybody: one-click key setup, a plain-language
+"new check" form (the sqlmap database test is a separate danger-zone
+checkbox, off by default), a big Approve button, a Run button, and
+findings rewritten as plain-English sentences with their risk level.
+It is a front-end only: creating, approving, and running go through
+the same signed-scope + approver + runner code paths as the CLI, and
+the runner's full gate re-check still happens on every run. The
+product was renamed from "Aegis by Benyahya" to **Yuba** in this
+phase (package and folder names unchanged).
 
 Still to come:
 

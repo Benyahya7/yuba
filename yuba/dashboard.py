@@ -65,6 +65,13 @@ def generate_dashboard() -> Path:
     sev_cells = "".join(
         f'<span class="badge {_SEV_CLASS[sev]}">{sev}: {totals[sev]}</span>'
         for sev in findings_mod.SEVERITIES)
+    def _badges(m: dict) -> str:
+        # Built outside the row f-string: backslashes inside f-string
+        # expressions are a SyntaxError on Python < 3.12.
+        return " ".join(
+            '<span class="badge %s">%s: %s</span>' % (_SEV_CLASS[s], s, n)
+            for s, n in m["finding_counts"].items() if n)
+
     rows = "\n".join(
         f"<tr><td>{html.escape(m['name'])}</td>"
         f"<td><code>{html.escape(m['mission_id'])}</code></td>"
@@ -72,7 +79,7 @@ def generate_dashboard() -> Path:
         f"<td>{html.escape(m['scope_id'])}</td>"
         f"<td>{html.escape(', '.join(m['targets']))}</td>"
         f"<td>{html.escape(', '.join(m['stages']))}</td>"
-        f"<td>{' '.join(f'<span class=\"badge {_SEV_CLASS[s]}\">{s}: {n}</span>' for s, n in m['finding_counts'].items() if n)}</td>"
+        f"<td>{_badges(m)}</td>"
         f"<td>{m['suggestion_count']}</td>"
         f"<td>{'VALID' if m['audit_chain_valid'] else 'INVALID — ' + html.escape(m['audit_chain_message'])}</td></tr>"
         for m in data["missions"]

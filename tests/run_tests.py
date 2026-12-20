@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate proofs for Yuba (formerly Aegis by Benyahya) — Phase 1 + 2 + 3.
+"""Gate proofs for Yuba (formerly Aegis by Benyahya) — Phase 1 + 2 + 3 + 4.
 
 Phase 1 proofs:
   (a) an UNSIGNED scope is rejected at mission creation;
@@ -41,6 +41,19 @@ Phase 3 proofs (the Yuba web page — same gates, plainer words):
   (t) the database break-in checkbox: OFF ⇒ the `exploit-sql` stage
       is absent from the signed scope; ON ⇒ it is present (and the
       scope signature verifies).
+
+Phase 4 proofs (Windows mode — same gates, no Linux required):
+  (u) platform resolution picks `.exe` candidate names on a
+      simulated Windows platform (pure functions + a monkeypatched
+      sys.platform), tools/ folder first, and no `.exe` on Linux;
+  (v) release-asset selection picks the windows_amd64 archive from a
+      sample GitHub release payload (and nothing when there is no
+      Windows build);
+  (w) toolsetup status reports honestly on this host: every engine's
+      status matches real resolution, nmap/nikto are never offered
+      as downloads, and nikto reads "advanced" for Windows;
+  (x) the gate refuses an UNAPPROVED mission before ANY tool lookup
+      happens (resolve_tool is rigged to explode if called).
 
 Run:  .venv/bin/python tests/run_tests.py
 Exit code 0 = all proofs passed.
@@ -561,6 +574,158 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         check("(t) danger-zone checkbox", False,
               f"{type(exc).__name__}: {exc}")
+
+    # ==================================================================
+    # Phase 4 proofs — Windows mode
+    # ==================================================================
+    from aegis import tools as tools_mod
+    from aegis import toolsetup as toolsetup_mod
+
+    # ---- (u) platform resolution picks .exe names on Windows --------------
+    try:
+        win_nmap = tools_mod.tool_candidates("nmap", platform="win32")
+        win_nuclei = tools_mod.tool_candidates("nuclei", platform="win32")
+        win_ffuf = tools_mod.tool_candidates("ffuf", platform="win32")
+        win_sqlmap = tools_mod.tool_candidates("sqlmap", platform="win32")
+        lin_nuclei = tools_mod.tool_candidates("nuclei", platform="linux")
+        old_platform = sys.platform
+        sys.platform = "win32"  # simulated Windows
+        try:
+            patched_ffuf = tools_mod.tool_candidates("ffuf")
+        finally:
+            sys.platform = old_platform
+        ok_u = (
+            win_nmap[0][0].endswith("nmap.exe")
+            and any(c[0].endswith("nuclei.exe") for c in win_nuclei)
+            and any(c[0].endswith("ffuf.exe") for c in win_ffuf)
+            # the project tools/ folder is checked first
+            and win_nuclei[0][0].startswith(str(tools_mod.TOOLS_DIR))
+            # sqlmap stays a Python project: -m and tools/ script forms
+            and any(c[1:] == ["-m", "sqlmap"] for c in win_sqlmap
+                    if len(c) > 1)
+            and any("sqlmap.py" in part for c in win_sqlmap for part in c)
+            # Linux candidates carry no .exe anywhere
+            and all(".exe" not in part for c in lin_nuclei for part in c)
+            # with sys.platform monkeypatched, the default follows it
+            and patched_ffuf[0][0].endswith("ffuf.exe")
+        )
+        check(
+            "(u) platform resolution: Windows candidates use .exe names "
+            "(tools/ folder first), Linux candidates do not",
+            ok_u,
+            f"win32 nmap first candidate={win_nmap[0]}, "
+            f"win32 nuclei={win_nuclei}, linux nuclei={lin_nuclei}, "
+            f"monkeypatched-sys.platform ffuf first={patched_ffuf[0]}",
+        )
+    except Exception as exc:  # noqa: BLE001
+        check("(u) platform resolution", False,
+              f"{type(exc).__name__}: {exc}")
+
+    # ---- (v) release-asset selection from a sample payload ----------------
+    try:
+        sample_nuclei = [
+            {"name": "nuclei_3.3.0_linux_amd64.zip",
+             "browser_download_url": "asset-linux"},
+            {"name": "nuclei_3.3.0_windows_amd64.zip",
+             "browser_download_url": "asset-windows"},
+            {"name": "nuclei_3.3.0_windows_arm64.zip",
+             "browser_download_url": "asset-win-arm"},
+            {"name": "nuclei_3.3.0_checksums.txt",
+             "browser_download_url": "asset-checksums"},
+        ]
+        sample_ffuf = [
+            {"name": "ffuf_2.1.0_linux_amd64.tar.gz",
+             "browser_download_url": "asset-linux"},
+            {"name": "ffuf_2.1.0_windows_amd64.zip",
+             "browser_download_url": "asset-windows"},
+            {"name": "ffuf_2.1.0_checksums.txt",
+             "browser_download_url": "asset-checksums"},
+        ]
+        picked_nuclei = toolsetup_mod.pick_asset(
+            sample_nuclei, "nuclei", "win32")
+        picked_ffuf = toolsetup_mod.pick_asset(sample_ffuf, "ffuf", "win32")
+        picked_none = toolsetup_mod.pick_asset(
+            [a for a in sample_nuclei if "windows" not in a["name"]],
+            "nuclei", "win32")
+        plan = toolsetup_mod.download_plan("nuclei", platform="win32")
+        ok_v = (
+            picked_nuclei is not None
+            and picked_nuclei["name"] == "nuclei_3.3.0_windows_amd64.zip"
+            and picked_ffuf is not None
+            and picked_ffuf["name"] == "ffuf_2.1.0_windows_amd64.zip"
+            and picked_none is None
+            and plan["api_url"].endswith(
+                "/repos/projectdiscovery/nuclei/releases/latest")
+            and plan["dest"].endswith("nuclei.exe")
+        )
+        check(
+            "(v) asset selection picks the windows_amd64 archive from a "
+            "sample release payload (and None when there is none)",
+            ok_v,
+            f"nuclei->{picked_nuclei and picked_nuclei['name']}, "
+            f"ffuf->{picked_ffuf and picked_ffuf['name']}, "
+            f"no-windows-payload->{picked_none}, plan dest={plan['dest']}",
+        )
+    except Exception as exc:  # noqa: BLE001
+        check("(v) asset selection", False, f"{type(exc).__name__}: {exc}")
+
+    # ---- (w) toolsetup status is honest on this host -----------------------
+    try:
+        statuses = toolsetup_mod.tool_status()
+        by_tool = {e["tool"]: e for e in statuses}
+        win_by_tool = {e["tool"]: e
+                       for e in toolsetup_mod.tool_status(platform="win32")}
+        ok_w = (
+            len(statuses) == 5
+            and all(
+                e["status"] == ("ready" if tools_mod.resolve_tool(e["tool"])
+                                else "not_installed")
+                for e in statuses)
+            and by_tool["nmap"]["can_download"] is False
+            and "nmap.org" in by_tool["nmap"]["note"]
+            and by_tool["nikto"]["can_download"] is False
+            and by_tool["nuclei"]["can_download"] is True
+            and by_tool["ffuf"]["can_download"] is True
+            and by_tool["sqlmap"]["can_download"] is True
+            and toolsetup_mod.any_downloadable_missing()
+            # on a simulated Windows platform, nikto is 'advanced'
+            and win_by_tool["nikto"]["status"] == "advanced"
+        )
+        check(
+            "(w) toolsetup status matches real resolution on this host; "
+            "nmap/nikto never offered as downloads; nikto is 'advanced' "
+            "for Windows",
+            ok_w,
+            "statuses="
+            + ", ".join(f"{e['tool']}:{e['status']}" for e in statuses)
+            + f"; win32 nikto:{win_by_tool['nikto']['status']}",
+        )
+    except Exception as exc:  # noqa: BLE001
+        check("(w) toolsetup status", False, f"{type(exc).__name__}: {exc}")
+
+    # ---- (x) gate refuses BEFORE any tool lookup ---------------------------
+    orig_resolve = tools_mod.resolve_tool
+
+    def _boom(*args, **kwargs):
+        raise AssertionError("tool lookup happened before the gate refused")
+
+    tools_mod.resolve_tool = _boom
+    try:
+        try:
+            run_mission(m_pending["mission_id"])
+            gate_outcome = ("none", "mission ran — gate did not fire")
+        except RunnerRefused as exc:
+            gate_outcome = ("runner", str(exc))
+        except AssertionError as exc:
+            gate_outcome = ("boom", str(exc))
+    finally:
+        tools_mod.resolve_tool = orig_resolve
+    check(
+        "(x) unapproved mission is refused by the gate BEFORE any tool "
+        "lookup (resolve_tool rigged to explode if called)",
+        gate_outcome[0] == "runner",
+        f"outcome={gate_outcome[0]}: {gate_outcome[1]}",
+    )
 
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     print(f"\n{passed}/{len(RESULTS)} proofs passed")

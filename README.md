@@ -1,9 +1,7 @@
 # Yuba — AI-assisted penetration-testing platform (Phase 4)
 
-> **Yuba** (named after Juba, king of Numidia; formerly "Aegis by
-> Benyahya"). A defensive, **authorized-testing-only** platform.
-> The Python package is still called `aegis` — only the product name
-> changed.
+> **Yuba** (named after Juba, king of Numidia). A defensive,
+> **authorized-testing-only** platform.
 
 ## ⚠️ Authorized use only
 
@@ -54,23 +52,23 @@ allows `web`/`vuln` does **not** unlock it. The signed scope must list
 
 | Path | Purpose |
 |---|---|
-| `aegis/keys.py` | Ed25519 keypair generation/loading (scope signer + approver) |
-| `aegis/scope.py` | Scope policy: canonical form, sign/verify, target-in-scope checks |
-| `aegis/audit.py` | Hash-chained append-only audit log + tamper verification |
-| `aegis/mission.py` | Mission lifecycle: create (signed scope) → approve → approved |
-| `aegis/runner.py` | Gated runner: refuses anything not APPROVED and in-scope |
-| `aegis/dispatcher.py` | Execution dispatch: local (gate re-checked inside) + Kali VM over SSH (gate re-checked, then ssh transport) |
+| `yuba/keys.py` | Ed25519 keypair generation/loading (scope signer + approver) |
+| `yuba/scope.py` | Scope policy: canonical form, sign/verify, target-in-scope checks |
+| `yuba/audit.py` | Hash-chained append-only audit log + tamper verification |
+| `yuba/mission.py` | Mission lifecycle: create (signed scope) → approve → approved |
+| `yuba/runner.py` | Gated runner: refuses anything not APPROVED and in-scope |
+| `yuba/dispatcher.py` | Execution dispatch: local (gate re-checked inside) + Kali VM over SSH (gate re-checked, then ssh transport) |
 | `kali.example.json` | Template for the gitignored `kali.json` (host/user/port/key_path/known_hosts) |
-| `aegis/tools.py` | Tool wrappers: nmap, nuclei, nikto, ffuf, sqlmap (missing tools reported honestly); cross-platform resolution — project `tools/` folder + PATH, `.exe` names on Windows |
-| `aegis/toolsetup.py` | **Tool setup** (Phase 4): per-engine status in plain words + downloads of the free portable builds (nuclei, ffuf, sqlmap) from their official sources |
+| `yuba/tools.py` | Tool wrappers: nmap, nuclei, nikto, ffuf, sqlmap (missing tools reported honestly); cross-platform resolution — project `tools/` folder + PATH, `.exe` names on Windows |
+| `yuba/toolsetup.py` | **Tool setup** (Phase 4): per-engine status in plain words + downloads of the free portable builds (nuclei, ffuf, sqlmap) from their official sources |
 | `tools/` | Downloaded portable tool builds (gitignored) |
 | `Yuba.bat` | Windows double-click launcher for the web page |
-| `aegis/findings.py` | Normalises tool output into severity-scored findings (rules documented in-module) |
-| `aegis/agents.py` | Six suggest-only agents (rule-based, offline; no execute path) |
-| `aegis/report.py` | JSON + HTML report generation (incl. findings) |
-| `aegis/dashboard.py` | Static dashboard over all missions (`reports/dashboard.html`) |
-| `aegis/webui.py` | **Yuba web page** (Phase 3): local, plain-language UI over the same gated paths |
-| `aegis/cli.py` | Command-line interface (incl. `serve` for the web page) |
+| `yuba/findings.py` | Normalises tool output into severity-scored findings (rules documented in-module) |
+| `yuba/agents.py` | Six suggest-only agents (rule-based, offline; no execute path) |
+| `yuba/report.py` | JSON + HTML report generation (incl. findings) |
+| `yuba/dashboard.py` | Static dashboard over all missions (`reports/dashboard.html`) |
+| `yuba/webui.py` | **Yuba web page** (Phase 3): local, plain-language UI over the same gated paths |
+| `yuba/cli.py` | Command-line interface (incl. `serve` for the web page) |
 | `scopes/` | Scopes signed from the web page (gitignored) |
 | `keys/` | Private keys (gitignored, never logged, never committed) |
 | `tests/run_tests.py` | Gate proofs (unsigned scope, tamper, unapproved, out-of-scope) |
@@ -79,16 +77,16 @@ allows `web`/`vuln` does **not** unlock it. The signed scope must list
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m aegis.cli keygen                 # create signer + approver keys
-.venv/bin/python -m aegis.cli scope-sign examples/scope.example.json
-.venv/bin/python -m aegis.cli mission-create --scope examples/scope.example.json \
+.venv/bin/python -m yuba.cli keygen                 # create signer + approver keys
+.venv/bin/python -m yuba.cli scope-sign examples/scope.example.json
+.venv/bin/python -m yuba.cli mission-create --scope examples/scope.example.json \
     --name demo --targets 127.0.0.1 --stages recon
-.venv/bin/python -m aegis.cli mission-approve --mission <MISSION_ID>
-.venv/bin/python -m aegis.cli mission-run --mission <MISSION_ID>
-.venv/bin/python -m aegis.cli audit-verify --mission <MISSION_ID>
-.venv/bin/python -m aegis.cli report --mission <MISSION_ID>
-.venv/bin/python -m aegis.cli agents-suggest --mission <MISSION_ID>
-.venv/bin/python -m aegis.cli dashboard
+.venv/bin/python -m yuba.cli mission-approve --mission <MISSION_ID>
+.venv/bin/python -m yuba.cli mission-run --mission <MISSION_ID>
+.venv/bin/python -m yuba.cli audit-verify --mission <MISSION_ID>
+.venv/bin/python -m yuba.cli report --mission <MISSION_ID>
+.venv/bin/python -m yuba.cli agents-suggest --mission <MISSION_ID>
+.venv/bin/python -m yuba.cli dashboard
 .venv/bin/python tests/run_tests.py                  # run the gate proofs
 ```
 
@@ -97,7 +95,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 For anybody, no commands needed after starting it once:
 
 ```bash
-.venv/bin/python -m aegis.cli serve     # or: python -m aegis.webui
+.venv/bin/python -m yuba.cli serve     # or: python -m yuba.webui
 ```
 
 Then open **http://127.0.0.1:8765** in a browser (only this computer
@@ -173,7 +171,7 @@ people who already run Kali (see Phase 2 status below).
 
 ## Phase 3 status
 
-Built: the **Yuba web page** (`aegis/webui.py`, `aegis serve`) — a
+Built: the **Yuba web page** (`yuba/webui.py`, `yuba serve`) — a
 local, standard-library-only web UI on 127.0.0.1:8765 that makes the
 whole flow usable by anybody: one-click key setup, a plain-language
 "new check" form (the sqlmap database test is a separate danger-zone
@@ -181,9 +179,7 @@ checkbox, off by default), a big Approve button, a Run button, and
 findings rewritten as plain-English sentences with their risk level.
 It is a front-end only: creating, approving, and running go through
 the same signed-scope + approver + runner code paths as the CLI, and
-the runner's full gate re-check still happens on every run. The
-product was renamed from "Aegis by Benyahya" to **Yuba** in this
-phase (package and folder names unchanged).
+the runner's full gate re-check still happens on every run.
 
 Still to come:
 
@@ -195,11 +191,11 @@ Still to come:
 
 Built: **Windows mode** — Yuba no longer needs Linux or a Kali VM
 for normal use. Tool resolution is cross-platform
-(`aegis/tools.py`): each engine is looked up in the project `tools/`
+(`yuba/tools.py`): each engine is looked up in the project `tools/`
 folder first, then the system PATH, with platform-appropriate names
 (`.exe` builds on Windows; sqlmap via the local Python; nikto via
 Perl where present). The web page gained a **Tools section**
-(`aegis/toolsetup.py`) that shows every engine as Ready / Not
+(`yuba/toolsetup.py`) that shows every engine as Ready / Not
 installed in plain words and offers **"Get the free tools"** — one
 click downloads the official portable builds of nuclei and ffuf
 (from their GitHub releases) and the official sqlmap zip, into

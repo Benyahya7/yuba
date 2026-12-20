@@ -14,6 +14,10 @@ same gated code paths as the command line:
   re-verifies the signature, the approval, and the scope all over
   again before any tool is touched. The gate is not weakened — the
   page cannot approve or run anything the CLI could not.
+- The **Tools** section (Phase 4) shows each check engine as Ready /
+  Not installed and offers a "Get the free tools" button
+  (:mod:`aegis.toolsetup`) that downloads the free portable builds
+  from their official sources. Downloading never runs anything.
 
 Safety properties of the page itself:
 
@@ -45,6 +49,8 @@ from . import dashboard as dashboard_mod
 from . import keys, mission as mission_mod
 from . import report as report_mod
 from . import scope as scope_mod
+from . import tools as tools_mod
+from . import toolsetup as toolsetup_mod
 from .audit import AuditLog
 from .runner import RunnerRefused, run_mission
 
@@ -166,6 +172,10 @@ def plain_result_line(result: dict) -> str:
     if status == "ok":
         return f"{name}: ran and finished."
     if status == "tool_unavailable":
+        if tools_mod.is_windows():
+            return (f"{name}: could not run — the tool it needs is not "
+                    "installed on this computer yet. You can get it "
+                    "free from the Tools section on the home page.")
         return (f"{name}: could not run — the tool it needs is not "
                 "installed on the scanning computer yet.")
     if status == "timeout":
@@ -228,6 +238,13 @@ def handle_setup() -> list[str]:
             pass
         ready.append(role)
     return ready
+
+
+def handle_get_tools() -> list[dict]:
+    """The 'Get the free tools' button: download the free engines
+    that are missing (aegis.toolsetup). Downloads only — nothing is
+    run, and downloads never approve or start a check."""
+    return toolsetup_mod.download_free_tools()
 
 
 def _clean_target(raw: str) -> str:
@@ -403,6 +420,52 @@ def _notice(text: str | None, kind: str = "info") -> str:
     return f'<div class="notice {kind}">{html.escape(text)}</div>'
 
 
+_TOOL_STATUS_WORDS = {
+    "ready": "Ready",
+    "not_installed": "Not installed",
+    "advanced": "Advanced",
+}
+
+
+def _render_tools_section() -> str:
+    """The Tools section: each engine, Ready or not, in plain words,
+    plus the 'Get the free tools' button when something free is
+    missing. Driven by aegis.toolsetup."""
+    rows = []
+    for entry in toolsetup_mod.tool_status():
+        note = ""
+        if entry["note"]:
+            note_text = html.escape(entry["note"])
+            url = toolsetup_mod.NMAP_DOWNLOAD_URL
+            if entry["tool"] == "nmap" and url in entry["note"]:
+                note_text = note_text.replace(
+                    html.escape(url),
+                    f'<a href="{html.escape(url)}">the official nmap '
+                    "download page</a>")
+            note = f"<br><small>{note_text}</small>"
+        word = _TOOL_STATUS_WORDS.get(entry["status"], entry["status"])
+        rows.append(
+            f"<tr><td><strong>{html.escape(entry['plain_name'])}</strong>"
+            f"{note}</td>"
+            f"<td class=\"status\">{html.escape(word)}</td></tr>")
+    button = ""
+    if toolsetup_mod.any_downloadable_missing():
+        button = (
+            '<form method="post" action="/tools/get">'
+            "<p>Some of the engines are free to download, with no "
+            "installer and nothing extra. This button gets them from "
+            "their official homes and puts them in Yuba's tools "
+            "folder. Downloading a tool never runs it — a tool is "
+            "only ever used inside a check you approved.</p>"
+            '<button class="btn" type="submit">Get the free tools</button>'
+            "</form>")
+    return ('<div class="card"><h2>Tools</h2>'
+            "<p>These are the engines that do the actual checking. "
+            "A check can only run the engines that are ready.</p>"
+            "<table><tr><th>Engine</th><th>Status</th></tr>"
+            + "".join(rows) + "</table>" + button + "</div>")
+
+
 def render_home(notice: str | None = None, notice_kind: str = "info") -> str:
     body = [f"<h1>{PRODUCT}</h1><p class=\"tag\">{html.escape(TAGLINE)}</p>",
             _notice(notice, notice_kind)]
@@ -420,6 +483,7 @@ def render_home(notice: str | None = None, notice_kind: str = "info") -> str:
         body.append(
             '<p><a href="/new"><button class="btn" type="button">'
             "Start a new check</button></a></p>")
+    body.append(_render_tools_section())
     missions = _list_missions()
     body.append("<h2>Your checks</h2>")
     if not missions:
@@ -639,6 +703,13 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/setup":
             handle_setup()
             self._redirect("/")
+        elif path == "/tools/get":
+            results = handle_get_tools()
+            lines = "; ".join(str(r.get("detail", "")) for r in results)
+            failed = any(r.get("status") == "error" for r in results)
+            self._send_html(render_home(
+                notice=f"Tools: {lines}" if lines else None,
+                notice_kind="bad" if failed else "good"))
         elif path == "/new":
             try:
                 mission = handle_new_check(self._form())

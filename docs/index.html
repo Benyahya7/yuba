@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Yuba — an AI-assisted penetration-testing platform that cannot run without signed permission. Ed25519-signed scopes, a separate human approver, and a tamper-evident audit log. 100% local. Authorized targets only.">
+<title>Yuba — Penetration testing that cannot run without permission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0e;
+  --bg-2:#0d1013;
+  --panel:#11151a;
+  --panel-2:#151a20;
+  --line:#1f272f;
+  --line-2:#2a343e;
+  --ink:#e9edf1;
+  --mut:#9dabb6;
+  --dim:#64727e;
+  --gold:#d9a441;
+  --gold-ink:#f0c169;
+  --grn:#46c98c;
+  --red:#e5604f;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(217,164,65,.28);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#14100a;padding:8px 16px;font-weight:600;z-index:60;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,12,14,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{
+  width:32px;height:32px;flex:0 0 32px;border:1px solid var(--gold);
+  border-radius:8px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:17px;color:var(--gold);
+  background:rgba(217,164,65,.07);
+}
+.brand b{font-size:17px;letter-spacing:.14em;font-weight:700}
+.brand span{display:block;font-size:11px;letter-spacing:.08em;color:var(--dim);font-family:var(--mono);margin-top:1px}
+.nav nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+.nav nav a{
+  color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;
+  position:relative;padding:4px 0;transition:color 160ms var(--ease-out);
+}
+.nav nav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform 200ms var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){
+  .nav nav a:hover{color:var(--ink)}
+  .nav nav a:hover::after{transform:scaleX(1)}
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:15px;font-weight:600;
+  padding:12px 22px;border-radius:10px;border:1px solid transparent;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out),border-color 160ms var(--ease-out),color 160ms var(--ease-out);
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#171106}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn-sm{padding:8px 16px;font-size:14px;border-radius:8px}
+@media (hover:hover) and (pointer:fine){
+  .btn-gold:hover{background:var(--gold-ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-ink)}
+}
+.nav .btn{margin-left:4px}
+@media (max-width:760px){.nav nav a{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:96px 0 88px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(560px 320px at 78% 8%,rgba(217,164,65,.09),transparent 65%),
+    radial-gradient(700px 420px at 8% 0%,rgba(70,201,140,.05),transparent 60%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(720px 460px at 50% 0%,#000 0%,transparent 78%);
+          mask-image:radial-gradient(720px 460px at 50% 0%,#000 0%,transparent 78%);
+  opacity:.28;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{padding:72px 0 64px}}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px;
+}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.022em;margin-bottom:24px}
+h1 .hl{color:var(--gold-ink)}
+.lede{font-size:19px;line-height:1.62;color:var(--mut);max-width:34em;margin-bottom:32px}
+.lede b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  font-family:var(--mono);font-size:12px;color:var(--mut);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  display:inline-flex;align-items:center;gap:8px;background:rgba(17,21,26,.6);
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--grn);flex:0 0 6px}
+.chip b{color:var(--ink);font-weight:500}
+
+/* ---------- console ---------- */
+.console{
+  background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;
+  box-shadow:0 32px 64px -24px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4);
+  overflow:hidden;font-family:var(--mono);
+}
+.console-bar{
+  display:flex;align-items:center;gap:8px;padding:12px 16px;
+  border-bottom:1px solid var(--line);background:var(--panel);
+}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#3a2320}.dot.y{background:#3a3220}.dot.g{background:#20362a}
+.console-bar span{margin-left:8px;font-size:12px;color:var(--dim);letter-spacing:.04em}
+.console-bar em{margin-left:auto;font-style:normal;font-size:11px;color:var(--grn);border:1px solid rgba(70,201,140,.35);padding:2px 8px;border-radius:999px}
+.console-body{padding:20px 20px 22px;font-size:13px;line-height:1.85;overflow-x:auto}
+.console-body p{white-space:nowrap}
+.c-cmd{color:var(--ink)} .c-cmd::before{content:"$ ";color:var(--gold)}
+.c-ok{color:var(--grn)}
+.c-dim{color:var(--dim)}
+.c-arrow{color:var(--gold-ink)}
+.c-bad{color:var(--red)}
+.console-foot{
+  border-top:1px solid var(--line);padding:12px 20px;font-size:12px;color:var(--dim);
+  display:flex;gap:16px;flex-wrap:wrap;background:var(--panel);
+}
+.console-foot b{color:var(--mut);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-tag{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec-tag::before{content:"";width:24px;height:1px;background:var(--gold)}
+h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.018em;margin-bottom:16px}
+.sec-head p{color:var(--mut);font-size:17px;max-width:38em}
+.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* gate stepper */
+.gate{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;position:relative}
+.gate::before{
+  content:"";position:absolute;top:27px;left:6%;right:6%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-2) 12%,var(--line-2) 88%,transparent);
+}
+.gate::after{
+  content:"";position:absolute;top:24px;left:6%;width:7px;height:7px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 12px rgba(217,164,65,.8);
+  animation:travel 5.2s linear infinite;
+}
+@keyframes travel{0%{left:6%;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(94% - 7px);opacity:0}}
+.step{
+  position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:20px;cursor:pointer;color:var(--ink);font-family:var(--sans);
+  transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out),background-color 200ms var(--ease-out);
+}
+.step:active{transform:scale(.98)}
+.step .n{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--mut);
+  background:var(--bg-2);margin-bottom:16px;position:relative;z-index:1;
+  transition:border-color 200ms var(--ease-out),color 200ms var(--ease-out),background-color 200ms var(--ease-out);
+}
+.step h3{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.step p{font-size:13.5px;color:var(--mut);line-height:1.55}
+.step[aria-selected="true"]{border-color:var(--gold);background:var(--panel-2)}
+.step[aria-selected="true"] .n{border-color:var(--gold);color:#171106;background:var(--gold);font-weight:700}
+@media (hover:hover) and (pointer:fine){.step:hover{transform:translateY(-2px);border-color:var(--line-2)}}
+@media (max-width:900px){.gate{grid-template-columns:repeat(2,1fr)}.gate::before,.gate::after{display:none}}
+@media (max-width:520px){.gate{grid-template-columns:1fr}}
+.gate-detail{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;
+  background:var(--panel);padding:24px 28px;margin-bottom:56px;
+  transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);
+}
+.gate-detail.swap{opacity:0;transform:translateY(6px)}
+.gate-detail .mono{font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:8px}
+.gate-detail p{color:var(--mut);font-size:16px;max-width:62em}
+.gate-detail p b{color:var(--ink)}
+
+/* principle cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;
+  transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);border-color:var(--line-2)}}
+.card .ic{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:14px}
+.card h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.card p b{color:var(--ink);font-weight:600}
+
+/* pipeline / tools */
+.pipe{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.pipe-row{
+  display:grid;grid-template-columns:190px 1fr auto;gap:24px;align-items:center;
+  padding:22px 28px;border-bottom:1px solid var(--line);
+  transition:background-color 180ms var(--ease-out);
+}
+.pipe-row:last-child{border-bottom:none}
+@media (hover:hover) and (pointer:fine){.pipe-row:hover{background:var(--panel-2)}}
+.pipe-stage{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.pipe-stage small{display:block;color:var(--dim);letter-spacing:.02em;text-transform:none;font-size:12px;margin-top:3px}
+.pipe-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pipe-tools b{font-family:var(--mono);font-size:16px;font-weight:700}
+.pipe-tools span{color:var(--mut);font-size:14px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.tag.lock{border-color:rgba(229,96,79,.45);color:#f0927f}
+.tag.free{border-color:rgba(70,201,140,.4);color:var(--grn)}
+@media (max-width:760px){.pipe-row{grid-template-columns:1fr;gap:10px}}
+
+/* runs */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+.duo .card h3{font-size:21px}
+.duo ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.duo li{color:var(--mut);font-size:15px;padding-left:22px;position:relative}
+.duo li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.duo li b{color:var(--ink);font-weight:600}
+.local-line{
+  margin-top:24px;border:1px solid rgba(217,164,65,.35);background:rgba(217,164,65,.05);
+  border-radius:12px;padding:20px 24px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;
+}
+.local-line .mono{color:var(--gold);font-size:13px;letter-spacing:.12em}
+.local-line p{color:var(--mut);font-size:15px}
+.local-line p b{color:var(--ink)}
+
+/* proof */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 28px}
+.stat .big{font-family:var(--mono);font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.stat .big em{font-style:normal;color:var(--gold)}
+.stat h3{font-size:16px;font-weight:700;margin:12px 0 6px}
+.stat p{color:var(--mut);font-size:14.5px}
+
+/* get started */
+.steps{counter-reset:st;display:grid;gap:0;max-width:760px}
+.gstep{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.gstep:last-child{border-bottom:none}
+.gstep .num{
+  counter-increment:st;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line-2);display:grid;place-items:center;
+  font-family:var(--mono);font-size:14px;color:var(--gold);background:var(--panel);
+}
+.gstep .num::before{content:counter(st)}
+.gstep h3{font-size:16.5px;font-weight:700;margin-bottom:4px;padding-top:6px}
+.gstep p{color:var(--mut);font-size:15px;max-width:56em}
+.gstep p b{color:var(--ink)}
+.codeblock{
+  margin-top:40px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;
+}
+.codeblock-bar{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.codeblock-bar span{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.05em}
+.copy{
+  margin-left:auto;background:transparent;border:1px solid var(--line-2);color:var(--mut);
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;
+  transition:transform 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out);
+}
+.copy:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.copy:hover{color:var(--ink);border-color:var(--gold)}}
+.codeblock pre{
+  padding:20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--mut);
+}
+.codeblock .k{color:var(--ink)}
+.codeblock .cm{color:var(--dim)}
+
+/* ethics + footer */
+.ethics{border:1px solid rgba(229,96,79,.4);background:rgba(229,96,79,.05);border-radius:14px;padding:32px;display:flex;gap:24px;align-items:flex-start}
+.ethics .mono{color:#f0927f;font-size:12px;letter-spacing:.16em;white-space:nowrap;padding-top:4px}
+.ethics p{color:var(--mut);font-size:16px;max-width:64em}
+.ethics p b{color:var(--ink)}
+@media (max-width:700px){.ethics{flex-direction:column;gap:12px}}
+footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg-2)}
+.foot{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.foot .who{max-width:420px}
+.foot .who p{color:var(--mut);font-size:14.5px;margin-top:12px}
+.foot nav{display:flex;flex-direction:column;gap:10px}
+.foot nav a{color:var(--mut);text-decoration:none;font-size:14.5px;transition:color 160ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.foot nav a:hover{color:var(--gold-ink)}}
+.foot nav .mono{font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:2px}
+.legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out);transition-delay:var(--d,0ms)}
+.enter{opacity:0;transform:translateY(16px);animation:enter 560ms var(--ease-out) forwards;animation-delay:var(--d,0ms)}
+@keyframes enter{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .enter,.rv{opacity:1;transform:none;animation:none;transition:none}
+  .gate::after{animation:none;display:none}
+  .btn,.step,.card,.copy{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Yuba — home">
+      <span class="mark">ⵢ</span>
+      <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#gate">The gate</a>
+      <a href="#tools">Tools</a>
+      <a href="#runs">Where it runs</a>
+      <a href="#start">Get started</a>
+      <a class="btn btn-gold btn-sm" href="https://github.com/Benyahya7/yuba">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow enter" style="--d:0ms">AI-assisted penetration testing</p>
+      <h1 class="enter" style="--d:60ms">A pentest platform that <span class="hl">cannot run</span> without signed permission.</h1>
+      <p class="lede enter" style="--d:120ms">Yuba plans and runs security checks against systems you own — but the paperwork is not a policy, it is <b>cryptography</b>. No signed scope, no mission. No human approver, no run. Every action lands in an audit log that cannot be quietly edited.</p>
+      <div class="cta-row enter" style="--d:180ms">
+        <a class="btn btn-gold" href="https://github.com/Benyahya7/yuba">View on GitHub</a>
+        <a class="btn btn-ghost" href="#start">Read the quick start</a>
+      </div>
+      <div class="chips enter" style="--d:240ms">
+        <span class="chip"><i></i><b>27 / 27</b>&nbsp;gate proofs pass</span>
+        <span class="chip"><i></i><b>100% local</b>&nbsp;— nothing leaves your machine</span>
+        <span class="chip"><i></i>First real run&nbsp;<b>20 Dec 2026</b></span>
+      </div>
+    </div>
+
+    <div class="console enter" style="--d:160ms" role="img" aria-label="Terminal session showing a real Yuba mission: scope signed, mission created and left pending, approver sign-off, gated run with nuclei and ffuf executing, audit chain verified intact.">
+      <div class="console-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span>yuba — mission 95e95976027b</span>
+        <em>REAL RUN</em>
+      </div>
+      <div class="console-body" aria-hidden="true">
+        <p class="c-cmd">yuba scope-sign laptop-self.json</p>
+        <p><span class="c-ok">✓ signed</span> <span class="c-dim">— Ed25519 · signature VALID</span></p>
+        <p class="c-cmd">yuba mission-create --targets 127.0.0.1 --stages recon,vuln,web</p>
+        <p><span class="c-arrow">→</span> <span class="c-dim">mission created ·</span> PENDING_APPROVAL <span class="c-dim">· nothing has run</span></p>
+        <p class="c-cmd">yuba mission-approve 95e95976027b</p>
+        <p><span class="c-ok">✓ approved</span> <span class="c-dim">— separate approver key</span></p>
+        <p class="c-cmd">yuba mission-run 95e95976027b</p>
+        <p><span class="c-ok">✓ gate re-verified</span> <span class="c-dim">— signature · approval · every target in scope</span></p>
+        <p><span class="c-arrow">→</span> <span class="c-dim">nuclei</span> ok <span class="c-dim">· ffuf</span> ok <span class="c-dim">· nmap</span> <span class="c-bad">not installed — reported, not faked</span></p>
+        <p class="c-cmd">yuba audit-verify 95e95976027b</p>
+        <p><span class="c-ok">✓ audit chain intact</span> <span class="c-dim">— 9 entries · hash-chained</span></p>
+      </div>
+      <div class="console-foot">
+        <span><b>Target</b> 127.0.0.1 — the author's own laptop</span>
+        <span><b>Findings</b> 0 — an honest zero</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ THE GATE ============ -->
+<section id="gate">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag">The gate</p>
+      <h2>Four locks. Every run picks all four.</h2>
+      <p>Most scanners ask you to be careful. Yuba makes carelessness impossible to execute: the runner re-verifies everything, every time, before a single tool starts. Pick a step to see what it checks.</p>
+    </div>
+
+    <div class="gate rv" role="tablist" aria-label="How the Yuba gate works">
+      <button class="step" role="tab" id="tab-1" aria-selected="true" aria-controls="gate-panel" data-step="1">
+        <span class="n">1</span>
+        <h3>Sign the scope</h3>
+        <p>The targets and allowed stages, signed with the scope key.</p>
+      </button>
+      <button class="step" role="tab" id="tab-2" aria-selected="false" aria-controls="gate-panel" data-step="2">
+        <span class="n">2</span>
+        <h3>Create the mission</h3>
+        <p>Built only from a valid signed scope. It waits. Nothing runs.</p>
+      </button>
+      <button class="step" role="tab" id="tab-3" aria-selected="false" aria-controls="gate-panel" data-step="3">
+        <span class="n">3</span>
+        <h3>A human approves</h3>
+        <p>A second, separate key signs off. Not the scope key. A person.</p>
+      </button>
+      <button class="step" role="tab" id="tab-4" aria-selected="false" aria-controls="gate-panel" data-step="4">
+        <span class="n">4</span>
+        <h3>Run — re-verified</h3>
+        <p>Signature, approval and every target checked again at run time.</p>
+      </button>
+    </div>
+
+    <div class="gate-detail rv" id="gate-panel" role="tabpanel" aria-live="polite">
+      <span class="mono" id="gd-tag">Step 1 — Sign the scope</span>
+      <p id="gd-text">A scope is a small file that names <b>exactly which addresses may be tested</b> and <b>which kinds of checks are allowed</b>. It only counts once it carries an <b>Ed25519 signature</b> from the scope signer's key. Edit one byte afterwards and the signature fails — a mission built on it is refused.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card rv" style="--d:0ms">
+        <span class="ic">Ed25519 · Scope policy</span>
+        <h3>Permission you can verify, not just read</h3>
+        <p>A scope is a signed statement of what may be tested. Yuba checks the signature cryptographically — <b>a tampered or unsigned scope is rejected</b>, every time, by the machine itself.</p>
+      </article>
+      <article class="card rv" style="--d:60ms">
+        <span class="ic">Two keys · Two roles</span>
+        <h3>The approver is a different key</h3>
+        <p>Whoever signs the scope cannot approve the mission. Approval needs a <b>separate approver key</b> — the same separation of duties a bank uses, enforced by the runner, not by trust.</p>
+      </article>
+      <article class="card rv" style="--d:0ms">
+        <span class="ic">Hash-chained · Append-only</span>
+        <h3>An audit log that shows tampering</h3>
+        <p>Every step — signing, creation, approval, each tool run — is appended to a <b>hash-chained log</b>. Change or delete an old entry and the chain breaks in a way anyone can verify.</p>
+      </article>
+      <article class="card rv" style="--d:60ms">
+        <span class="ic">Agents · Suggest-only</span>
+        <h3>AI that advises, never executes</h3>
+        <p>Six agents read the findings and write suggestions for what to check next. They have <b>no execute path</b> — a human still creates and approves any follow-up mission through the same gate.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ============ TOOLS ============ -->
+<section id="tools" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag">The pipeline</p>
+      <h2>Proven tools, behind the gate.</h2>
+      <p>Yuba drives the standard open-source engines — the same ones professionals use — and normalises everything they find into severity-scored findings a non-specialist can read. A missing tool is reported honestly as unavailable. It is never silently skipped, and its results are never invented.</p>
+    </div>
+
+    <div class="pipe rv">
+      <div class="pipe-row">
+        <div class="pipe-stage">Recon<small>See what is running</small></div>
+        <div class="pipe-tools"><b>nmap</b><span>— maps open ports and services on the target.</span></div>
+        <span class="tag">Stage · recon</span>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-stage">Vuln<small>Known weaknesses</small></div>
+        <div class="pipe-tools"><b>nuclei</b><span>— template-based checks for known vulnerabilities and misconfigurations.</span></div>
+        <span class="tag">Stage · vuln</span>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-stage">Web<small>Website checks</small></div>
+        <div class="pipe-tools"><b>nikto</b><span>— web server scanner.</span>&nbsp;<b>ffuf</b><span>— finds hidden pages and directories.</span></div>
+        <span class="tag">Stage · web</span>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-stage">Exploit-SQL<small>Database break-in test</small></div>
+        <div class="pipe-tools"><b>sqlmap</b><span>— SQL injection testing, only when the signed scope lists this stage by name.</span></div>
+        <span class="tag lock">Locked · own stage</span>
+      </div>
+    </div>
+
+    <p class="rv" style="margin-top:24px;color:var(--mut);font-size:15px;max-width:64em">Allowing the <span class="mono" style="color:var(--ink)">web</span> or <span class="mono" style="color:var(--ink)">vuln</span> stage does <b style="color:var(--ink)">not</b> unlock sqlmap. The database test stays behind its own stage — <span class="mono" style="color:var(--ink)">exploit-sql</span> — and in the web page it is a separate, clearly marked option that stays off unless you switch it on.</p>
+  </div>
+</section>
+
+<!-- ============ WHERE IT RUNS ============ -->
+<section id="runs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag">Where it runs</p>
+      <h2>Your desk is the control room.</h2>
+      <p>No cloud account, no server to rent, no data sent anywhere. Yuba runs on an ordinary Windows computer, with an optional Kali Linux worker for the full Linux toolset.</p>
+    </div>
+
+    <div class="duo">
+      <article class="card rv" style="--d:0ms">
+        <span class="ic">Windows · Control</span>
+        <h3>Double-click. It opens a web page.</h3>
+        <p>Start Yuba with <b>Yuba.bat</b> and it serves a plain-language page on your own machine — only your computer can see it.</p>
+        <ul>
+          <li><b>One-click setup</b> creates the safety keys on your computer.</li>
+          <li><b>“Get the free tools”</b> downloads the portable engines from their official homes. Downloading never runs them.</li>
+          <li><b>Plain words throughout</b> — start a check, approve it, run it, read findings written as sentences with a risk level.</li>
+        </ul>
+      </article>
+      <article class="card rv" style="--d:60ms">
+        <span class="ic">Kali Linux · Worker</span>
+        <h3>The pro option, same gate.</h3>
+        <p>Point Yuba at a Kali Linux machine and the tools run there over SSH — for the engines that are native to Linux.</p>
+        <ul>
+          <li><b>The gate is re-checked on the Kali side</b> before anything executes — the dispatcher trusts nothing.</li>
+          <li><b>Strict host-key checking</b> against a known-hosts file you control.</li>
+          <li><b>No configuration, no connection</b> — unconfigured, it fails cleanly and attempts nothing.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="local-line rv">
+      <span class="mono">100% LOCAL</span>
+      <p>Keys, scopes, missions, findings and the audit log <b>live on your machine</b>. The AI agents are rule-based and offline. Nothing about your targets is uploaded anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section id="proof" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag">Proof, not promises</p>
+      <h2>Tested like it matters — because it does.</h2>
+      <p>A safety gate that only works in the demo is worse than none. Yuba ships with a proof suite that attacks its own gate, and it has already run for real.</p>
+    </div>
+    <div class="stats">
+      <article class="stat rv" style="--d:0ms">
+        <p class="big">27<em>/27</em></p>
+        <h3>Gate proofs pass</h3>
+        <p>Unsigned scope — refused. Tampered scope — refused. Unapproved mission — refused. Target outside the signed scope — refused, even with approval. Tampered audit log — detected.</p>
+      </article>
+      <article class="stat rv" style="--d:60ms">
+        <p class="big">2026</p>
+        <h3>First real run: 20 December</h3>
+        <p>On the author's own laptop: keys generated on the machine, scope signed for that machine only, mission approved and run end-to-end. Nuclei and ffuf really executed; the audit chain verified intact afterwards.</p>
+      </article>
+      <article class="stat rv" style="--d:120ms">
+        <p class="big">0</p>
+        <h3>Findings — an honest zero</h3>
+        <p>The laptop had no web server listening, so the web engines found nothing, and Yuba said exactly that. No filler, no invented results. That is the point of the tool.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET STARTED ============ -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-tag">Get started</p>
+      <h2>Running in five steps. No Linux required.</h2>
+      <p>The Windows quick start from the README. The command-line flow underneath uses the same gate — the full version is in the repository.</p>
+    </div>
+
+    <div class="steps rv">
+      <div class="gstep"><span class="num"></span><div>
+        <h3>Install Python</h3>
+        <p>Free, from python.org. On the installer screen, tick <b>“Add python.exe to PATH.”</b></p>
+      </div></div>
+      <div class="gstep"><span class="num"></span><div>
+        <h3>Download Yuba</h3>
+        <p>On GitHub: <b>Code → Download ZIP</b>, and unzip it anywhere — your Documents folder is fine.</p>
+      </div></div>
+      <div class="gstep"><span class="num"></span><div>
+        <h3>Double-click Yuba.bat</h3>
+        <p>A small window opens and prints the page address. Leave it open while you use Yuba; close it to stop.</p>
+      </div></div>
+      <div class="gstep"><span class="num"></span><div>
+        <h3>Set up, then get the tools</h3>
+        <p>Open the page, click <b>Set up Yuba</b> once, then <b>Get the free tools</b>. The program scan (nmap) is the one exception — it needs its official installer, and the Tools section links to it on nmap.org.</p>
+      </div></div>
+      <div class="gstep"><span class="num"></span><div>
+        <h3>Start a check</h3>
+        <p>Type the address of a machine <b>you own or are authorised to test</b>, approve the check, run it, and read the findings in plain English.</p>
+      </div></div>
+    </div>
+
+    <div class="codeblock rv">
+      <div class="codeblock-bar">
+        <span>command line — the same gate, no shortcuts</span>
+        <button class="copy" id="copyBtn" type="button">COPY</button>
+      </div>
+      <pre id="cliCode"><span class="k">python -m yuba.cli keygen</span>                 <span class="cm"># create signer + approver keys</span>
+<span class="k">python -m yuba.cli scope-sign</span> examples/scope.example.json
+<span class="k">python -m yuba.cli mission-create</span> --scope examples/scope.example.json --name demo --targets 127.0.0.1 --stages recon
+<span class="k">python -m yuba.cli mission-approve</span> --mission &lt;MISSION_ID&gt;
+<span class="k">python -m yuba.cli mission-run</span> --mission &lt;MISSION_ID&gt;
+<span class="k">python -m yuba.cli audit-verify</span> --mission &lt;MISSION_ID&gt;   <span class="cm"># chain intact?</span>
+<span class="k">python -m yuba.cli report</span> --mission &lt;MISSION_ID&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETHICS ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="ethics rv">
+      <span class="mono">⚠ AUTHORIZED USE ONLY</span>
+      <p>Yuba exists to test systems <b>you own or are explicitly authorised to test</b>. Scanning systems without authorisation is illegal in most jurisdictions. Yuba is built so that running a scan without the signed paperwork is not merely discouraged — it is <b>technically blocked</b>. The author accepts no responsibility for misuse.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who">
+        <a class="brand" href="#top" aria-label="Yuba — back to top">
+          <span class="mark">ⵢ</span>
+          <span><b>YUBA</b><span>by Soufiane Ait benyahya</span></span>
+        </a>
+        <p>Named after <b style="color:var(--ink)">Juba</b>, king of Numidia. An AI-assisted penetration-testing platform whose first feature is restraint: signed scopes, a human approver, and a log that cannot be quietly edited.</p>
+      </div>
+      <nav aria-label="Project">
+        <span class="mono">Project</span>
+        <a href="https://github.com/Benyahya7/yuba">GitHub repository</a>
+        <a href="https://github.com/Benyahya7/yuba#quick-start">README quick start</a>
+        <a href="https://github.com/Benyahya7/yuba/blob/main/BUILD_LOG.md">Build log</a>
+      </nav>
+      <nav aria-label="On this page">
+        <span class="mono">On this page</span>
+        <a href="#gate">The gate</a>
+        <a href="#tools">Tools &amp; stages</a>
+        <a href="#start">Get started</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Soufiane Ait benyahya</span>
+      <span>Authorized targets only · Ethical use only · Runs 100% locally</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Reveal on scroll — transform + opacity only, staggered 60ms */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
+  document.querySelectorAll(".rv").forEach(function(el){
+    if(io){ io.observe(el); } else { el.classList.add("in"); }
+  });
+
+  /* Gate stepper */
+  var details = {
+    "1": { tag:"Step 1 — Sign the scope",
+      html:"A scope is a small file that names <b>exactly which addresses may be tested</b> and <b>which kinds of checks are allowed</b>. It only counts once it carries an <b>Ed25519 signature</b> from the scope signer's key. Edit one byte afterwards and the signature fails — a mission built on it is refused." },
+    "2": { tag:"Step 2 — Create the mission",
+      html:"A mission can only be created from a scope whose signature verifies. It is born in the state <b>PENDING_APPROVAL</b> — creating a check <b>runs nothing</b>. It sits there, visible and recorded in the audit log, until a human decides." },
+    "3": { tag:"Step 3 — A human approves",
+      html:"Approval is a signature from a <b>second, separate key</b> — the approver key, held apart from the scope signer. One person with one key cannot take a mission from idea to execution. <b>No approval, no run</b> — the runner will refuse it outright." },
+    "4": { tag:"Step 4 — Run, re-verified",
+      html:"At run time the runner checks <b>everything again</b>: the scope signature, the approval, and that <b>every target sits inside the signed scope</b>. The dispatcher — local, or on Kali over SSH — re-checks the same gate before any tool starts. All-or-nothing: one bad check, nothing runs." }
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var panel = document.getElementById("gate-panel");
+  var gdTag = document.getElementById("gd-tag");
+  var gdText = document.getElementById("gd-text");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function select(tab){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t===tab ? "true" : "false"); });
+    var d = details[tab.getAttribute("data-step")];
+    if(!d) return;
+    if(reduce){ gdTag.textContent = d.tag; gdText.innerHTML = d.html; return; }
+    panel.classList.add("swap");
+    window.setTimeout(function(){
+      gdTag.textContent = d.tag; gdText.innerHTML = d.html;
+      panel.classList.remove("swap");
+    }, 180);
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ select(tab); });
+    tab.addEventListener("keydown", function(ev){
+      var j = null;
+      if(ev.key === "ArrowRight") j = (i+1) % tabs.length;
+      if(ev.key === "ArrowLeft") j = (i-1+tabs.length) % tabs.length;
+      if(j !== null){ ev.preventDefault(); tabs[j].focus(); select(tabs[j]); }
+    });
+  });
+
+  /* Copy the CLI block */
+  var copyBtn = document.getElementById("copyBtn");
+  var code = document.getElementById("cliCode");
+  if(copyBtn && code && navigator.clipboard){
+    copyBtn.addEventListener("click", function(){
+      navigator.clipboard.writeText(code.innerText).then(function(){
+        var old = copyBtn.textContent;
+        copyBtn.textContent = "COPIED ✓";
+        window.setTimeout(function(){ copyBtn.textContent = old; }, 1600);
+      });
+    });
+  } else if(copyBtn){ copyBtn.style.display = "none"; }
+})();
+</script>
+</body>
+</html>

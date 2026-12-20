@@ -1,0 +1,108 @@
+# Aegis by Benyahya — AI-assisted penetration-testing platform (Phase 2 + Kali transport)
+
+> Working name. A defensive, **authorized-testing-only** platform.
+
+## ⚠️ Authorized use only
+
+This tool exists to test systems **you own or are explicitly authorized to test**.
+It is built so that running a scan without authorization paperwork is not merely
+discouraged — it is **technically blocked**:
+
+- No mission can be created from a scope file that is not **cryptographically
+  signed** (Ed25519) by the scope signer's key.
+- No mission can run until a **separate approver** signs off on it.
+- Every target in a mission is re-checked against the signed scope at run time.
+- Every action is written to a **hash-chained, append-only audit log** that
+  detects tampering.
+
+Scanning systems without authorization is illegal in most jurisdictions.
+The authors accept no responsibility for misuse.
+
+## Architecture (Phase 2)
+
+```
+scope.yaml/json ──sign (scope key)──▶ signed scope
+                                        │
+mission create (requires valid signed scope) ──▶ mission: PENDING_APPROVAL
+                                        │
+approver approve (approver key signature) ──▶ mission: APPROVED
+                                        │
+runner: re-verify scope signature + approval, check every target ∈ scope
+        └─▶ dispatcher (local, or Kali VM over SSH) — re-checks the same gate
+              └─▶ tool wrappers ──▶ results ──▶ findings (normalised,
+              │                                 severity-scored)
+              ├─ recon → nmap        ├─ web → nikto, ffuf
+              ├─ vuln  → nuclei      └─ exploit-sql → sqlmap (own stage!)
+audit log (hash-chained JSONL) ◀── every step above appends an entry
+                                        │
+report generator ──▶ JSON + HTML mission report; dashboard ──▶ one static
+HTML page over all missions
+
+AI agents (six, suggest-only) read findings and write suggestions into the
+mission record + audit log. They have no execute path — a human still
+creates and approves any follow-up mission through the gate above.
+```
+
+sqlmap is gated behind its **own** scope stage, `exploit-sql`: a scope that
+allows `web`/`vuln` does **not** unlock it. The signed scope must list
+`exploit-sql` explicitly.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `aegis/keys.py` | Ed25519 keypair generation/loading (scope signer + approver) |
+| `aegis/scope.py` | Scope policy: canonical form, sign/verify, target-in-scope checks |
+| `aegis/audit.py` | Hash-chained append-only audit log + tamper verification |
+| `aegis/mission.py` | Mission lifecycle: create (signed scope) → approve → approved |
+| `aegis/runner.py` | Gated runner: refuses anything not APPROVED and in-scope |
+| `aegis/dispatcher.py` | Execution dispatch: local (gate re-checked inside) + Kali VM over SSH (gate re-checked, then ssh transport) |
+| `kali.example.json` | Template for the gitignored `kali.json` (host/user/port/key_path/known_hosts) |
+| `aegis/tools.py` | Tool wrappers: nmap, nuclei, nikto, ffuf, sqlmap (missing tools reported honestly) |
+| `aegis/findings.py` | Normalises tool output into severity-scored findings (rules documented in-module) |
+| `aegis/agents.py` | Six suggest-only agents (rule-based, offline; no execute path) |
+| `aegis/report.py` | JSON + HTML report generation (incl. findings) |
+| `aegis/dashboard.py` | Static dashboard over all missions (`reports/dashboard.html`) |
+| `aegis/cli.py` | Command-line interface |
+| `keys/` | Private keys (gitignored, never logged, never committed) |
+| `tests/run_tests.py` | Gate proofs (unsigned scope, tamper, unapproved, out-of-scope) |
+
+## Quick start
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m aegis.cli keygen                 # create signer + approver keys
+.venv/bin/python -m aegis.cli scope-sign examples/scope.example.json
+.venv/bin/python -m aegis.cli mission-create --scope examples/scope.example.json \
+    --name demo --targets 127.0.0.1 --stages recon
+.venv/bin/python -m aegis.cli mission-approve --mission <MISSION_ID>
+.venv/bin/python -m aegis.cli mission-run --mission <MISSION_ID>
+.venv/bin/python -m aegis.cli audit-verify --mission <MISSION_ID>
+.venv/bin/python -m aegis.cli report --mission <MISSION_ID>
+.venv/bin/python -m aegis.cli agents-suggest --mission <MISSION_ID>
+.venv/bin/python -m aegis.cli dashboard
+.venv/bin/python tests/run_tests.py                  # run the gate proofs
+```
+
+## Phase 2 status
+
+Built: nuclei/ffuf/nikto/sqlmap wrappers (sqlmap behind its own
+`exploit-sql` scope stage), findings pipeline with documented severity
+rules, six suggest-only rule-based agents, local dispatcher (gate
+re-checked at dispatch), a static dashboard, and the **Kali SSH
+transport**: `KaliDispatcher` re-runs the full gate, then runs the tool
+commands on a Kali host via the system `ssh` (BatchMode, strict host-key
+checking against a project `known_hosts`). Config lives in a gitignored
+`kali.json` (template: `kali.example.json`); with no config it fails
+cleanly with a "not configured" error and attempts no connection.
+On the build VM none of the five tool binaries are installed, so wrappers
+exercise their honest `tool_unavailable` path and the output parsers are
+fixture-tested (`tests/fixtures/`). The SSH transport is unit-tested via
+its pure command-builder functions — no real Kali VM exists yet, so no
+live SSH connection has been made.
+
+Still to come:
+
+- Live run against a real Kali VM + live parser validation against real
+  tool output there
+- LLM-backed agents behind the same suggest-only interface
